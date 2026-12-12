@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenhouse Games – kleine Spiele aus Richenthal</title>
+<link rel="canonical" href="https://greenhouse-games.com/">
+<meta name="description" content="Greenhouse Games: kleine Spiele aus Richenthal. Spiel Cave Dash, Decider und Gratis-Demos direkt im Browser, entdecke den Dino Zahlencomputer und schau, was im Gewächshaus wächst.">
+<meta name="theme-color" content="#070b10">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://greenhouse-games.com/">
+<meta property="og:site_name" content="Greenhouse Games">
+<meta property="og:title" content="Greenhouse Games – kleine Spiele, gewachsen in Richenthal">
+<meta property="og:description" content="Spiele, Demos und der Dino Zahlencomputer. Jedes Spiel ist eine Pflanze im Gewächshaus: giess die, auf die du dich freust.">
+<meta property="og:image" content="https://greenhouse-games.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_CH">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/outfit-800.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Outfit;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/outfit-400.woff2) format("woff2")}
+@font-face{font-family:Outfit;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/outfit-600.woff2) format("woff2")}
+@font-face{font-family:Outfit;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/outfit-800.woff2) format("woff2")}
+/* VOICE occasion: indie game studio, playful but tidy
+   IDEA a real greenhouse: every game is a plant in a pot, growing through four stages
+   PICTURE a glass greenhouse with a bench of seven pots, one per game, each at its true stage
+   COLOUR logo night #070b10, leaf green #6ee85a, glass teal #16c9a6, lime light #d6ff3d
+   TYPE Outfit 800 for titles (like the logo lettering) + Outfit 400
+   LAYOUT title across the top, greenhouse full width beneath; phone: title, greenhouse, buttons */
+:root{color-scheme:dark;--bg:#070b10;--bg2:#0b141a;--ink:#eef7f1;--mut:#a3bab0;--g:#6ee85a;--t:#16c9a6;--l:#d6ff3d;--glass:rgba(110,232,90,.06);--line:rgba(110,232,90,.22);--pink:#ff4fa3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--g)}
+img{max-width:100%;display:block}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,58px)}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:21px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+button,.btn{font:600 16px Outfit,sans-serif;min-height:44px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:background .2s,border-color .2s}
+button:hover,.btn:hover{border-color:var(--g);background:rgba(110,232,90,.14)}
+button:focus-visible,.btn:focus-visible,input:focus-visible{outline:2px solid var(--l);outline-offset:2px}
+.pri{background:linear-gradient(135deg,var(--g),var(--t));color:#04110a;border:0}
+.pri:hover{background:linear-gradient(135deg,var(--l),var(--g))}
+.btn[aria-disabled=true]{opacity:.75;pointer-events:none}
+/* nav */
+nav{position:sticky;top:0;z-index:20;transition:transform .3s;background:rgba(7,11,16,.86);backdrop-filter:blur(10px);border-bottom:1px solid rgba(110,232,90,.12)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800;font-size:19px;margin-right:auto}
+.brand img{width:40px;height:40px;border-radius:10px}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{color:var(--mut);text-decoration:none;padding:10px 10px;border-radius:8px;font-weight:600}
+.links a:hover{color:var(--ink);background:var(--glass)}
+.lang{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lang button{border:0;border-radius:0;min-height:44px;padding:0 12px;background:none;color:var(--mut)}
+.lang button[aria-pressed=true]{background:var(--g);color:#04110a}
+/* hero */
+.hero{background:radial-gradient(ellipse 70% 60% at 50% 100%,rgba(22,201,166,.16),transparent 70%),var(--bg)}
+.head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:28px}
+.head p{color:var(--mut);font-size:18px;max-width:34em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.sw{max-width:1040px;margin:0 auto;overflow:clip;border-radius:22px;border:1px solid var(--line)}
+.sw::-webkit-scrollbar{display:none}
+.scene{position:relative;aspect-ratio:1376/768;background:#071018;overflow:clip;isolation:isolate;cursor:url(img/can-cur2.png) 3 12,pointer}
+.scene::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/greenhouse.webp) center/cover}
+.scene::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;transition:background 1.2s}
+.scene[data-p=day]::before{background-image:url(img/greenhouse-day.webp)}
+.scene[data-p=dusk]::before{background-image:url(img/greenhouse-dusk.webp)}
+.scene[data-p=day] .fly,.scene[data-p=dusk] .fly:nth-child(odd){display:none}
+.scene[data-p=day] .sign{box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.clock{position:absolute;right:2%;bottom:3%;z-index:2;font:600 13px Outfit,sans-serif;min-height:34px;padding:0 12px;border-radius:99px;background:rgba(4,10,14,.78);border-color:rgba(110,232,90,.35)}
+.pot{left:calc(22.6% + var(--i) * 9.15%)}
+.scene.takeover::before,.scene.takeover[data-p]::before{background-image:url(img/greenhouse-volcano.webp)}
+.scene.takeover .fly{display:block!important;background:#ffa040;box-shadow:0 0 8px 2px rgba(255,120,40,.65)}
+.scene.takeover[data-p=day]::before{background-image:url(img/greenhouse-volcano-day.webp)}
+.scene.takeover[data-p=dusk]::before{background-image:url(img/greenhouse-volcano-dusk.webp)}
+.scene.takeover[data-p=day] .fly{display:none!important}
+.scene.takeover[data-p=dusk] .fly:nth-child(odd){display:none!important}
+.rex{position:absolute;right:-4%;bottom:5%;width:44%;padding:0;border:0;background:none;min-height:0;cursor:pointer;-webkit-mask-image:linear-gradient(#000 76%,transparent 97%);mask-image:linear-gradient(#000 76%,transparent 97%);animation:rexIn 1.8s .8s cubic-bezier(.2,.8,.2,1) both}
+.rex:hover{background:none}
+.rex,.rex img{pointer-events:none}
+.rex .hit{position:absolute;left:40%;top:6%;width:44%;height:42%;pointer-events:auto;border-radius:40%}
+.rex img{display:block;width:100%;transform-origin:70% 90%;animation:bob 4s 2.6s ease-in-out infinite}
+.rex .rr{position:absolute;inset:0;opacity:0}
+.rex.roar .rr{opacity:1;animation:shake .5s ease-in-out 2}
+.rex.roar .rc{opacity:0}
+@keyframes rexIn{from{transform:translateX(75%)}to{transform:none}}
+@keyframes bob{0%,100%{transform:rotate(0)}50%{transform:rotate(-2.5deg) translateY(-1%)}}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(3deg)}}
+.bub.rx{border-color:#ff8a2a}
+.bub.rx b{color:#ffb02e}
+.sign{position:absolute;left:50%;top:7%;width:17%;transform:translateX(-50%);background:rgba(4,10,14,.82);border:2px solid rgba(110,232,90,.6);border-radius:14px;padding:1.2%;box-shadow:0 0 30px rgba(110,232,90,.35);pointer-events:none}
+.sign::before,.sign::after{content:"";position:absolute;bottom:100%;width:2px;height:60px;background:rgba(214,255,61,.5)}
+.sign::before{left:22%}.sign::after{right:22%}
+.sign img{width:100%}
+.pot{position:absolute;bottom:18.4%;width:9%;transform:translateX(-50%);background:none;border:0;padding:0;min-height:0;display:block;cursor:inherit;color:var(--ink)}
+.pot:hover{background:none}
+.pw{display:block;position:relative;width:78%;margin:0 auto}
+.pw>.pt{display:block;width:100%;position:relative;z-index:0;filter:drop-shadow(0 6px 4px rgba(0,0,0,.55))}
+.pw>.pl{position:absolute;left:50%;bottom:var(--b,77%);transform:translateX(-50%) scale(var(--s,1));transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.6,.5,1);z-index:2}
+.pw>.pl.in{animation:sprout 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sprout{from{transform:translateX(-50%) scale(var(--s,1),0)}to{transform:translateX(-50%) scale(var(--s,1))}}
+.wcan{position:absolute;z-index:4;width:11%;pointer-events:none;transform-origin:20% 60%;animation:pour 1.3s ease-in-out forwards}
+@keyframes pour{0%{opacity:0;transform:translate(10%,-30%) rotate(0)}20%{opacity:1}35%,75%{transform:translate(0,0) rotate(-28deg)}100%{opacity:0;transform:translate(10%,-30%) rotate(0)}}
+.pot .tag{position:absolute;left:50%;top:calc(100% + .35vw);transform:translateX(-50%);width:max-content;max-width:86%;text-align:center;background:#e9dcc0;color:#2a1c0e;font:700 clamp(10px,1vw,13px)/1 Outfit,sans-serif;padding:4px 6px;border-radius:4px;border:1px solid #b89f74;box-shadow:0 2px 0 rgba(0,0,0,.45)}
+.pot:hover .pl,.pot:focus-visible .pl{filter:drop-shadow(0 0 6px rgba(214,255,61,.8))}
+.bub{position:absolute;z-index:3;transform:translate(-50%,-100%);background:rgba(7,11,16,.92);border:1px solid var(--g);border-radius:12px;padding:8px 12px;font-size:14px;white-space:normal;width:max-content;max-width:min(280px,82%);pointer-events:auto;cursor:default}
+.bub b{color:var(--l)}
+.bub a{display:block;margin-top:2px;font-weight:600}
+.fly{position:absolute;width:5px;height:5px;border-radius:50%;background:#d6ff3d;box-shadow:0 0 8px 2px rgba(214,255,61,.6);animation:fly 9s ease-in-out infinite alternate;pointer-events:none}
+@keyframes fly{0%{transform:translate(0,0);opacity:.2}50%{opacity:1}100%{transform:translate(40px,-50px);opacity:.3}}
+.tag .wc{display:block;margin-top:3px;font-size:.92em;color:#1f5f8f}
+.tag .wc[hidden]{display:none}
+.pwc{display:none}
+.tag .cup{position:absolute;top:-13px;right:-10px;font-size:18px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+.tag .nw{position:absolute;top:-11px;left:-8px;background:#ff4f6d;color:#fff;font-size:10px;padding:2px 5px;border-radius:6px;transform:rotate(-8deg)}
+.wtip{position:absolute;left:2.5%;top:4%;z-index:3;display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 14px 4px 8px;border-radius:99px;border:1px solid var(--g);background:rgba(7,11,16,.85);color:var(--ink);font:600 15px Outfit,sans-serif;cursor:pointer;animation:wtp 2.4s ease-in-out infinite}
+.wtip img{width:26px;height:auto}.wtip b{color:var(--t)}
+@keyframes wtp{0%,100%{box-shadow:0 0 0 0 rgba(110,232,90,.5)}50%{box-shadow:0 0 0 8px rgba(110,232,90,0)}}
+.wtip[hidden]{display:none}
+@media(max-width:720px){.wtip{display:none!important}.tag .wc{display:none!important}.pwc{display:block;position:absolute;left:50%;bottom:9%;transform:translateX(-50%);z-index:3;font:700 10px/1 Outfit,sans-serif;color:#fff;background:rgba(7,11,16,.72);border-radius:99px;padding:3px 6px;white-space:nowrap;pointer-events:none}.pwc[hidden]{display:none}.tag .cup{font-size:14px;top:-11px;right:-7px}}
+.tag .sh{display:none}
+nav.up{transform:translateY(-100%)}
+.wbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;max-width:1040px;margin:-1px auto 0;padding:12px 20px;color:var(--mut);font-size:15px;border:1px solid var(--line);border-top:0;border-radius:0 0 22px 22px;background:linear-gradient(180deg,rgba(110,232,90,.09),rgba(110,232,90,.03))}
+.hero .sw{border-radius:22px 22px 0 0}
+.wbar img{width:30px;height:auto}
+.wbar b{color:var(--t);font-size:18px}
+.wbar .wcnt{color:var(--ink);font-weight:600;white-space:nowrap}
+.wdr{display:flex;gap:3px}
+.wdr{gap:5px;padding-top:3px}.wdr i{width:10px;height:10px;border-radius:0 50% 50% 50%;background:#2fb8ff;box-shadow:0 0 6px rgba(47,184,255,.55);transform:rotate(45deg);transition:.3s}
+.wdr i.e{background:rgba(255,255,255,.12);box-shadow:none}
+.wbar .wtx{flex:1 1 300px;font-size:14px;border-left:1px solid var(--line);padding-left:14px}
+.hint{display:none;color:var(--mut);font-size:13px;margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:44px;color:var(--mut);font-size:15px}
+.legend div{display:flex;align-items:center;gap:8px}
+.legend img{width:40px;height:32px;object-fit:contain;object-position:50% 100%}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:460px}
+.facts .st{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 9px;min-height:0;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);color:var(--tx);cursor:pointer;transition:.2s}
+.facts .st:hover{border-color:var(--g);background:rgba(110,232,90,.08);transform:translateY(-2px)}
+.facts .st img{width:38px;height:38px;object-fit:contain}
+.facts .st b{font-size:22px;line-height:1;height:24px;display:flex;align-items:center;color:var(--l)}
+.facts .st span{font-size:12px;color:var(--mut);line-height:1.2}
+.facts .st.zero{opacity:.8}.facts .st.zero img{filter:grayscale(1);opacity:.6}.facts .st.zero b{font-size:14px;color:var(--mut);font-weight:600}
+.facts .st.zero img{filter:grayscale(.6)}
+.pls{min-height:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:7px 14px;border-radius:99px;background:rgba(110,232,90,.12);border:1px solid rgba(110,232,90,.35);color:var(--tx);font-size:14px;text-decoration:none}
+.pls b{color:var(--l);font-size:16px}.pls i{font-style:normal;font-size:11px;opacity:.7;transition:.2s}.pls[aria-expanded=true] i{transform:rotate(180deg)}
+.plw{position:relative;display:inline-block}
+.plm{position:absolute;z-index:30;top:calc(100% + 8px);left:0;width:min(340px,86vw);padding:6px;border-radius:16px;background:#0d1713;border:1px solid rgba(110,232,90,.35);box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.plm a,.plm button{display:flex;align-items:center;gap:10px;width:100%;min-height:0;padding:8px 10px;border:0;border-radius:10px;background:none;color:var(--tx);text-align:left;text-decoration:none;font-size:15px;cursor:pointer}
+.plm a:hover,.plm button:hover{background:rgba(110,232,90,.12)}
+.plm img{width:28px;height:28px;object-fit:contain;flex:none}
+.plm span{flex:1;min-width:0}.plm small{display:block;color:var(--mut);font-size:12px}
+.plm button,.plm a{font-weight:500}.plm small{font-weight:400}
+.plm em{font-style:normal;color:var(--l);font-weight:700;font-size:13px}.pls:hover{background:rgba(110,232,90,.22)}
+/* games */
+.games{background:var(--bg2)}
+.sec{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sec p{color:var(--mut);max-width:36em;margin-top:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:40px;padding:0 14px;font-size:15px}
+.xplay{margin-top:18px;padding:16px 18px;border-radius:16px;border:1px dashed rgba(110,232,90,.35);display:flex;flex-wrap:wrap;gap:10px;align-items:center}.xplay p{margin:0 8px 0 0;color:var(--mut);flex-basis:100%}
+.chips button[aria-pressed=true]{background:var(--g);color:#04110a;border-color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:linear-gradient(160deg,rgba(110,232,90,.07),rgba(22,201,166,.03));border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--g)}
+.art{aspect-ratio:16/9;position:relative;background:#050a0d}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art video.hv{opacity:0;transition:opacity .4s}
+.card:hover .art video.hv{opacity:1}
+.card .badge{top:auto;bottom:10px}
+.card.btop .badge{top:12px;bottom:auto}
+.glogo{position:absolute;left:14px;bottom:12px;width:min(58%,230px);filter:drop-shadow(0 3px 6px rgba(0,0,0,.7));pointer-events:none}
+.art:has(.glogo)::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
+.mlogo{display:block;width:min(100%,340px);margin:14px 0 10px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
+.badge{position:absolute;left:12px;top:12px;background:rgba(7,11,16,.85);border:1px solid var(--line);border-radius:99px;padding:4px 12px 4px 6px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+.badge img{width:24px;height:20px;object-fit:contain;object-position:50% 100%}
+.body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body p{color:var(--mut)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--mut)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px;align-items:center}
+.water{margin-left:auto;gap:6px}.water .wi{font-style:normal}.card .water .wl{display:none}.card .water{padding:0 12px}.card .acts{gap:6px}.cs{display:none}@media(max-width:440px){.card .cl,.mfoot .cl{display:none}.card .cs,.mfoot .cs{display:inline}}.card .acts button,.card .acts .btn{padding:0 13px;font-size:15px}.md .water .wi{display:none}
+.water b{color:var(--t)}
+.btn.soonb{border-style:dashed;background:none;color:var(--mut);cursor:default}.btn.soonb:hover{border-color:var(--line);background:none}
+.drop{position:absolute;width:5px;height:8px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--t);pointer-events:none;animation:fall .8s ease-in forwards}
+@keyframes fall{from{transform:translateY(-30px);opacity:0}30%{opacity:1}to{transform:translateY(40px);opacity:0}}
+.note{color:var(--mut);font-size:13px;margin-top:16px}
+/* workshop */
+.shop .grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);background:var(--glass);display:flex;flex-direction:column;gap:14px}
+.panel p{color:var(--mut)}
+.panel p.web{color:var(--tx);border-left:3px solid var(--g);padding-left:12px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0}
+.steps div{background:rgba(7,11,16,.6);border-radius:14px;padding:14px;border:1px solid rgba(110,232,90,.12)}
+.steps svg{width:44px;height:44px;margin-bottom:6px}
+.steps b{display:block;font-size:16px}
+.steps span{color:var(--mut);font-size:14px}
+.mail{color:var(--mut);font-size:14px}
+.pk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pk>div{border:1px solid rgba(110,232,90,.18);border-radius:14px;padding:12px;background:rgba(7,11,16,.5);display:grid;gap:2px}
+.pk>div.hi{border-color:#ffc93c;background:rgba(255,201,60,.07)}
+.pk b{font-size:17px}
+.pk .pr{color:#ffc93c;font-weight:800;font-size:20px}
+.pk span:last-child{color:var(--mut);font-size:14px}
+@media(max-width:600px){.pk{grid-template-columns:1fr}.panel .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.panel .steps div{padding:10px 6px;text-align:center}.panel .steps svg{width:30px;height:30px;margin:0 auto 4px;display:block}.panel .steps b{font-size:14px}.panel .steps span{font-size:12px;line-height:1.25;display:block}}
+/* story */
+.story{background:var(--bg2)}
+.me{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.me img{height:auto;aspect-ratio:1;object-fit:cover;border-radius:24px;border:1px solid var(--line);box-shadow:0 0 0 6px rgba(110,232,90,.05)}
+.me p{color:var(--mut);font-size:17px;margin-top:14px;max-width:38em}
+.tl{margin-top:48px}
+.tl h3{margin-bottom:20px}
+.time{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative}
+.time::before{content:"";position:absolute;left:30px;right:calc(20% - 30px);top:66px;height:3px;border-radius:2px;background:var(--g);opacity:.7}
+.time>div{position:relative}
+.time .pi{height:72px;display:flex;align-items:flex-end;margin-bottom:12px}
+.time .pi img{height:100%;width:60px;object-fit:contain;object-position:50% 100%;position:relative;z-index:1;filter:drop-shadow(0 0 10px rgba(110,232,90,.25))}
+.time i{display:inline-block;font-style:normal;font-weight:600;font-size:13px;color:#04110a;background:var(--g);border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.time b{display:block;font-size:17px}
+.time span{color:var(--mut);font-size:15px}
+.tl .more{color:var(--mut);font-size:14px;margin-top:10px;margin-left:calc(75% + 4px)}
+.pay{margin:0;font-size:14px;color:var(--mut);display:flex;gap:8px;align-items:flex-start}
+.upg{margin:-2px 0 0;font-size:14px;color:var(--mut)}
+.offl{margin:0;font-size:15px;color:var(--ink);display:flex;gap:8px;align-items:flex-start;background:rgba(110,232,90,.08);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.offl b{color:var(--l)}
+.faq{border:1px solid var(--line);border-radius:12px;padding:0 14px;background:rgba(7,11,16,.4)}
+.faq summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";margin-left:auto;color:var(--g)}
+.faq[open] summary::after{content:"－"}
+.faq>div{padding:0 0 12px}.faq>div b{font-size:15px}.faq>div p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.ord{display:grid;gap:10px;margin-top:auto}
+.ordpk{display:flex;flex-wrap:wrap;gap:8px}
+.ordpk label{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:rgba(7,11,16,.5);cursor:pointer;font-size:15px}
+.ordpk label:has(input:checked){border-color:#ffc93c;background:rgba(255,201,60,.08)}
+.ordpk input,.chk input{accent-color:#6ee85a;width:20px;height:20px;margin:0;flex:none}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut);line-height:1.45;cursor:pointer}
+.chk input{margin-top:1px}
+.chk a{color:var(--g)}
+#obtn[aria-disabled=true]{opacity:.75}
+.ohint{margin:0;font-size:14px;color:#ffb02e}
+.olic{margin:0;padding:10px 12px;border:1px solid #ffc93c;border-radius:12px;background:rgba(255,201,60,.08);font-size:15px}.olic b{color:#ffc93c;white-space:nowrap}
+.chk[hidden]{display:none}
+.odsn{margin:-6px 0 0 30px;font-size:14px;color:var(--mut)}.odsn a{color:var(--g)}
+dialog.sheet{position:absolute;top:0;left:0;right:0;margin:0 auto;max-height:none!important;overflow:visible!important;z-index:80}
+dialog.sheet .md,dialog.sheet .rd{max-height:none}
+dialog.sheet .lb{position:fixed}
+#shbd{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.72)}
+/* Rexi spricht + Handy-Pille */
+.say{position:absolute;right:22%;top:39.5%;z-index:6;max-width:27%;min-height:0;padding:10px 14px;border-radius:16px 16px 4px 16px;border:2px solid #f5c542;background:#fffaf0;color:#2a1a08;font:700 clamp(12px,1.35vw,15px)/1.3 Outfit,sans-serif;text-align:left;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.45);transition:opacity .35s,transform .35s;opacity:0;transform:translateY(6px) scale(.96)}
+.say.on{opacity:1;transform:none}
+.say::after{content:"";position:absolute;right:-9px;bottom:10px;border:8px solid transparent;border-left-color:#f5c542;border-right:0}
+.say:hover{background:#fff}
+.say small{display:block;margin-top:4px;font-weight:600;font-size:.85em;color:#8a5a12}
+.pot.nudge .pl{animation:wig .5s ease-in-out 4}
+@keyframes wig{0%,100%{transform:translateX(-50%) scale(var(--s,1)) rotate(0)}25%{transform:translateX(-50%) scale(var(--s,1)) rotate(-6deg)}75%{transform:translateX(-50%) scale(var(--s,1)) rotate(6deg)}}
+.scpl{display:none}
+@media(max-width:720px){.say{right:auto;left:20%;top:31%;max-width:52%;font-size:13px;border-radius:16px 16px 4px 16px}
+ .scpl{display:inline-flex;position:absolute;left:3%;top:12.5%;z-index:6;align-items:center;gap:6px;min-height:34px;padding:0 14px;border-radius:99px;border:1px solid rgba(110,232,90,.55);background:rgba(7,11,16,.82);color:var(--ink);font:600 13px Outfit,sans-serif;white-space:nowrap;backdrop-filter:blur(4px)}
+ .scpl b{color:var(--l)}}
+@media (prefers-reduced-motion:reduce){.pot.nudge .pl{animation:none}.say{transition:none}}
+#pld{width:min(420px,94vw)}
+.pldw{position:relative;padding:20px 18px 16px}
+.pldw h3{margin:0 50px 12px 4px;font-size:20px}
+.pldw .x{position:absolute;top:10px;right:10px;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#fff;font-size:18px;cursor:pointer}
+.plm.pll{position:static;width:auto;padding:0;border:0;box-shadow:none;background:none}
+/* referenz eseli */
+.refk .rk>div{cursor:pointer;transition:transform .15s,border-color .15s}.refk .rk>div:hover{transform:translateY(-2px)}.refk .rk>div:active{transform:scale(.97)}
+.refk{border:1px solid var(--line);border-radius:16px;padding:14px;background:linear-gradient(135deg,rgba(110,232,90,.1),rgba(22,201,166,.04))}
+.rk-h{margin:0 0 10px;font-size:13px;color:var(--mut);font-weight:600;letter-spacing:.02em}
+.rk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rk div{display:flex;flex-direction:column;gap:2px}
+.rk b{font-size:24px;font-weight:800;color:var(--l);line-height:1.1;font-variant-numeric:tabular-nums}
+.rk span{font-size:12px;color:var(--mut);line-height:1.25}
+.rk-more{margin-top:12px;min-height:38px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:none;color:var(--g);font:600 14px Outfit,sans-serif;cursor:pointer}
+.rk-more:hover{border-color:var(--g);background:rgba(110,232,90,.08)}
+@media(max-width:600px){.rk{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}}
+#refd{width:min(900px,94vw);max-height:90vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.rd{position:relative}
+.rd-hd{position:relative;padding:28px 28px 22px;background:linear-gradient(120deg,#1d3b5c,#16283d 60%,#0d1a24);border-bottom:1px solid var(--line)}
+.rd .x{position:sticky;top:12px;float:right;margin:12px 12px -56px 0;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:20px;cursor:pointer}
+.rd-hd small{display:block;padding-right:52px;color:var(--l);font-weight:700;letter-spacing:.12em;font-size:12px;text-transform:uppercase}
+.rd-hd h2{margin:6px 0 6px;font-size:clamp(24px,4vw,34px);line-height:1.1}
+.rd-hd p{margin:0;color:#c9d8e6;max-width:60ch}
+.rd-bd{padding:24px 28px 28px;display:grid;gap:26px}
+.rd h3{margin:0 0 10px;font-size:18px}
+.rd-big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:600px){.rd-big{grid-template-columns:repeat(2,minmax(0,1fr))}.rd-hd,.rd-bd{padding-left:18px;padding-right:18px}}
+.rd-big div{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(110,232,90,.05)}
+.rd-big b{display:block;font-size:30px;font-weight:800;color:var(--l);line-height:1.1;font-variant-numeric:tabular-nums}
+.rd-big span{font-size:13px;color:var(--mut)}
+.rd-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.rd-3 div{border-left:3px solid var(--g);padding:2px 0 2px 14px}
+.rd-3 b{display:block;margin-bottom:4px}
+.rd-3 p{margin:0;color:var(--mut);font-size:15px}
+.rd-split{display:flex;height:34px;border-radius:10px;overflow:hidden;font-size:13px;font-weight:700}
+.rd-split span{display:flex;align-items:center;padding:0 10px;white-space:nowrap}
+.rd-split .a{background:linear-gradient(90deg,var(--g),var(--t));color:#04110a}
+.rd-split .b{background:rgba(255,255,255,.1);color:var(--ink);flex:1;justify-content:center}
+.rd-hl{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.rd-hl li{display:flex;gap:12px;align-items:flex-start;color:#d4e3dc}
+.rd-hl li i{font-style:normal;font-size:20px;line-height:1.3}
+.rd-feat{display:flex;flex-wrap:wrap;gap:8px}
+.rd-feat span{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px}
+.rd-cta{border-radius:16px;padding:18px;background:linear-gradient(120deg,rgba(110,232,90,.16),rgba(22,201,166,.08));border:1px solid var(--line)}
+.rd-cta p{margin:0 0 12px}
+.rd-src{font-size:12px;color:var(--mut);margin:0}
+/* notify */
+#thx.err{color:#ff8f8f}
+.pnote{flex-basis:100%;margin:8px 0 0;font-size:13px;color:var(--mut)}.pnote a{color:var(--mut)}
+.notify .panel{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;background:linear-gradient(120deg,rgba(110,232,90,.16),rgba(22,201,166,.08))}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{font:16px Outfit,sans-serif;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#050a0d;color:var(--ink);width:min(300px,100%)}
+#thx{color:var(--l);font-weight:600;width:100%}
+/* spotlight */
+.spot{background:radial-gradient(ellipse 60% 90% at 15% 50%,rgba(255,122,40,.28),transparent 70%),linear-gradient(120deg,#1d0b05,#2a0f06 55%,#120806);border-block:1px solid rgba(255,140,60,.35)}
+.spot .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.scr{position:relative;border-radius:18px;overflow:hidden;border:3px solid #3a2216;box-shadow:0 0 0 1px rgba(255,150,70,.35),0 0 60px rgba(255,110,30,.35);background:#000;aspect-ratio:16/9}
+.scr video{display:block;width:100%;height:100%;object-fit:cover}
+.scr .live{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.65);color:#ffd27a;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px}
+.spot .kick{display:inline-flex;gap:8px;align-items:center;background:#ff8a2a;color:#1d0b05;font-weight:800;font-size:14px;border-radius:99px;padding:4px 14px;margin-bottom:14px}
+.spot h2{color:#ffd23f;font-size:clamp(32px,4.4vw,50px)}
+.spot .sub{color:#f3d9c6;font-size:18px;margin:12px 0 14px}
+.spot ul{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:6px;color:#f3d9c6}
+.spot li::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff8a2a;margin-right:10px}
+.spot .pri{background:linear-gradient(135deg,#ffb02e,#ff6a1a);color:#1d0b05}
+.spot .pri:hover{background:linear-gradient(135deg,#ffd23f,#ff8a2a)}
+.spot .btn:not(.pri),.spot button:not(.pri){border-color:rgba(255,160,80,.45);background:rgba(255,140,60,.08)}
+#sf{margin-top:14px}
+#sf[hidden]{display:none}
+#sthx{color:#ffd23f;font-weight:600;width:100%}
+@media(max-width:900px){.spot .wrap{grid-template-columns:1fr}}
+.cmt{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.cmt h3{margin-bottom:4px}
+.cmt .sub{color:var(--mut);font-size:14px;margin-bottom:12px}
+.cf{display:grid;gap:10px;background:rgba(7,11,16,.5);border:1px solid rgba(110,232,90,.14);border-radius:14px;padding:14px}
+.cf .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cf input,.cf textarea{width:100%;font:16px Outfit,sans-serif;border-radius:12px;border:1px solid var(--line);background:#050a0d;color:var(--ink);padding:10px 12px}
+.cf input{min-height:44px;width:min(240px,100%)}
+.cf textarea{min-height:84px;resize:vertical}
+.cf .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.stars{display:flex;gap:2px}
+.stars button{min-height:44px;width:44px;padding:0;justify-content:center;border:0;background:none;font-size:26px;color:#3a4a44;line-height:1}
+.stars button.on{color:#ffc93c}
+.stars button:hover{background:none;color:#ffe08a}
+.cf .cnt{color:var(--mut);font-size:13px;margin-left:auto}
+.cmsg{font-size:14px;font-weight:600}
+.cmsg.err{color:#ff8f8f}.cmsg.ok{color:var(--l)}
+.clist{display:grid;gap:10px;margin-top:14px}
+.ci{border:1px solid rgba(110,232,90,.12);border-radius:12px;padding:10px 14px;background:rgba(110,232,90,.03)}
+.ci .hd{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.ci .hd b{color:var(--ink);font-size:15px}
+.ci .st{color:#ffc93c;letter-spacing:1px}
+.ci p{margin-top:4px;overflow-wrap:anywhere;white-space:pre-line}
+.ci.pend{border-style:dashed;border-color:#ffb02e}
+.ci .pl{color:#ffb02e;font-size:13px;font-weight:600}
+.ci .adm{display:flex;gap:8px;margin-top:8px}
+.ci .adm button{min-height:36px;font-size:14px;padding:0 12px}
+.rate{font-size:14px;font-weight:600;color:#ffc93c;white-space:nowrap}
+.rate small{color:var(--mut);font-weight:400}
+footer{border-top:1px solid rgba(110,232,90,.12)}
+footer a{display:inline-block;padding:5px 0;min-height:32px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:24px;color:var(--mut);font-size:15px}
+footer img{width:96px;border-radius:14px;margin-bottom:8px}
+footer b{color:var(--ink);display:block;margin-bottom:6px}
+/* modal */
+dialog{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:0;width:min(860px,94vw);max-height:90vh}
+dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+.mod{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;padding:28px}
+.phone{border:8px solid #1a2329;border-radius:30px;aspect-ratio:9/18;overflow:hidden;position:relative;background:#050a0d;box-shadow:0 0 0 1px var(--line)}
+.art video.shot,.art img.shot,.phone img.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phone img.shot{cursor:pointer;object-position:top}
+#pd{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;background:#000;padding:0}
+#pd[open]{display:flex;flex-direction:column}
+#pd .pload{position:absolute;inset:52px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--mut);pointer-events:none;z-index:1;animation:plf .4s 12s forwards}
+@keyframes plf{to{opacity:0;visibility:hidden}}
+#pd .pload span{width:42px;height:42px;border-radius:50%;border:4px solid rgba(110,232,90,.2);border-top-color:var(--g);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#pd .pbar{flex:none;display:flex;align-items:center;gap:10px;padding:6px 10px;background:#0b141a;border-bottom:1px solid var(--line);padding-top:max(6px,env(safe-area-inset-top))}
+#pd .pbar .pn{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pd iframe{border:0;width:100%;flex:1;min-height:0;display:block;position:relative;z-index:2;background:transparent}
+#pd .dt{flex:none;background:rgba(7,11,16,.85);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font:600 14px Outfit,sans-serif;color:var(--ink)}
+#pd .dt b{color:var(--l)}
+#pd .dt.low b{color:#ff8a2a}
+#pd .tu{position:fixed;inset:0;z-index:3;background:radial-gradient(ellipse at center,rgba(11,20,26,.95),rgba(0,0,0,.97));display:flex;align-items:center;justify-content:center;padding:20px}
+#pd .tu[hidden]{display:none}
+#pd .tu>div{max-width:440px;text-align:center;display:grid;gap:14px;justify-items:center}
+#pd .tu img{width:120px}
+#pd .tu h2{color:var(--l)}
+#pd .tu p{color:var(--mut)}
+#pd .tu .acts{justify-content:center}
+#pd .x{flex:none;min-height:44px;padding:0 14px;background:rgba(7,11,16,.85)}
+#pd .tu .wmsg{color:var(--t);font-weight:600;min-height:1.4em}
+.phone svg{position:absolute;inset:0;width:100%;height:100%}
+#md{position:relative}
+.md{display:flex;flex-direction:column}
+#dlg{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#dlg .mbody{overflow:visible}
+#dlg .mfoot{position:sticky;bottom:0;z-index:4}
+#dlg .md>.x{position:sticky;top:12px;align-self:flex-end;margin:12px 12px -56px 0;z-index:5;width:44px;height:44px;padding:0;min-height:0;display:flex;align-items:center;justify-content:center;border-radius:50%;border:0;background:rgba(7,11,16,.8);color:#fff;font-size:20px;cursor:pointer}
+.mhead{position:relative;flex:none;height:min(24vh,220px);background:#050a0d;overflow:hidden;isolation:isolate}
+.mhead .bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) brightness(.9) saturate(1.2);transform:scale(1.15);z-index:-1}
+.mhead>img,.mhead>video,.mhead>svg{display:block;width:100%;height:100%;object-fit:contain}
+.mhead>svg{object-fit:cover}
+.mhead .x{position:absolute;right:12px;top:12px;width:44px;height:44px;padding:0;justify-content:center;border-radius:50%;background:rgba(7,11,16,.8);font-size:20px}
+.mhead .gp{position:absolute;left:12px;bottom:12px;background:rgba(7,11,16,.8);min-height:40px;font-size:15px}
+.mbody{overflow:auto;padding:22px 26px 10px}
+.mbody h2{margin:8px 0 6px;font-size:clamp(28px,3.4vw,36px)}
+.mbody .lead{color:var(--mut)}
+.mcols{margin-top:14px}
+.mcols ul{color:var(--mut);padding-left:20px;margin:6px 0 0}
+.thumbs{display:flex;gap:10px;overflow-x:auto;padding:4px 0 8px;margin-top:14px;scroll-snap-type:x mandatory}
+.thumbs.wide button{aspect-ratio:16/9}.thumbs.wide img{object-fit:cover}
+.thumbs button{flex:none;width:clamp(92px,13vh,118px);scroll-snap-align:start;padding:0;min-height:0;border:2px solid #1a2329;border-radius:14px;overflow:hidden;background:#050a0d;aspect-ratio:1/2}
+.thumbs button:hover{border-color:var(--g);background:#050a0d}
+.thumbs img{width:100%;height:100%;object-fit:contain;display:block}
+.tw{position:relative}
+.tw .ar{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:40px;height:40px;min-height:0;padding:0;justify-content:center;border-radius:50%;background:rgba(7,11,16,.85);font-size:22px}
+.tw.fit .ar{display:none}
+.tw .ar.l{left:-6px}.tw .ar.r{right:-6px}
+.lb .nv{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;min-height:0;padding:0;justify-content:center;border-radius:50%;background:rgba(7,11,16,.85);font-size:26px}
+.lb .nv.l{left:10px}.lb .nv.r{right:10px}
+.lb .lx{position:absolute;right:10px;top:10px;width:44px;height:44px;min-height:0;padding:0;justify-content:center;border-radius:50%;background:rgba(7,11,16,.85)}
+.shi{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;flex:none}
+.shr{display:inline-flex;align-items:center;gap:8px}
+@media(max-width:600px){.mfoot .shr span{display:none}.mfoot .shr{padding:0 15px}}
+#toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-12px);background:#d6ff3d;color:#04110a;font-weight:600;font-size:15px;padding:9px 16px;border-radius:12px;z-index:200;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#shbox{position:fixed;left:50%;top:76px;transform:translateX(-50%);width:min(420px,92vw);background:var(--bg2);border:1px solid var(--g);border-radius:16px;padding:16px;z-index:210;display:none;gap:10px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#shbox.on{display:grid}
+#shbox input{font:15px Outfit,sans-serif;background:#04110a;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+#shbox .acts{margin:0;padding:0}#shbox .x{margin-left:auto}
+.mfoot{flex:none;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 26px;border-top:1px solid var(--line);background:var(--bg2)}
+.mfoot .water{margin-left:auto}
+.lb{position:absolute;inset:0;z-index:5;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lb img{max-height:100%;max-width:100%;border-radius:18px;border:6px solid #1a2329}
+@media(max-width:600px){.mhead{height:26vh}.mcols{grid-template-columns:1fr}.mbody{padding:16px}.mfoot{padding:12px 16px}}
+
+.mod .x{position:absolute;right:12px;top:12px;min-height:44px;padding:0 14px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.head{grid-template-columns:1fr}.shop .grid2{grid-template-columns:1fr}}
+@media(max-width:720px){.links{display:none}.hint{display:block}.hero>.wrap{display:flex;flex-direction:column}.hero .sw{order:-2;width:100%}.hero .wbar{order:-1;margin:0 0 14px;border:1px solid var(--line);border-radius:16px;padding:10px 14px}.hero .sw{border-radius:22px}.wbar .wtx{border-left:0;padding-left:0;flex-basis:100%}.wdr{gap:3px}.wdr i{width:8px;height:8px}.wbar{gap:6px 10px}.hero .head{margin-bottom:0}.legend{margin-top:28px}.scene{aspect-ratio:9/10}.scene .pot{width:12.6%;left:calc(7.2% + var(--i) * 14.25%)}.pot .tag{font-size:10px;padding:3px 5px;max-width:none}.pot:nth-child(even) .tag{top:calc(100% + 22px)}.tag .lg{display:none}.tag .sh{display:inline}.sign{width:27%;top:4%;padding:1.6%}.rex{width:80%;right:-24%;bottom:19%}.clock{font-size:11px;min-height:32px;padding:0 10px;top:3%;left:3%;right:auto;bottom:auto}.clock .cp{display:none}.pot:nth-child(1) .tag{left:0;transform:none}.pot:nth-child(7) .tag{left:auto;right:0;transform:none}.bub{font-size:13px;padding:6px 10px}.time{grid-template-columns:1fr;gap:18px}.time::before{left:29px;right:auto;top:20px;bottom:20px;width:3px;height:auto}.time>div{display:grid;grid-template-columns:60px 1fr;column-gap:16px}.time .pi{grid-row:span 3;height:64px;margin:0}.time .pi img{background:var(--bg2);filter:none}.time i{justify-self:start}.tl .more{margin-left:0;padding-left:76px}footer .wrap{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){nav .wrap{flex-wrap:nowrap;gap:10px}.brand{font-size:17px;gap:8px}.brand img{width:34px;height:34px}.lang button{padding:0 12px;min-height:44px}.grid{grid-template-columns:1fr}.me{grid-template-columns:1fr}.me img{max-width:260px}.steps{grid-template-columns:1fr}.mod{grid-template-columns:1fr}.phone{max-width:200px;margin:0 auto}footer .wrap{grid-template-columns:1fr}.facts{gap:6px}.facts .st img{width:30px;height:30px}.facts .st b{font-size:19px}.facts .st span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.drop,.fly,.wcan,.pw>.pl.in,.rex,.rex img{animation:none}.card{transition:none}html{scroll-behavior:auto}}
+.igb{padding:26px 20px}.igw{display:flex;align-items:center;gap:16px;max-width:1040px;margin:0 auto;padding:16px 20px;border:1px solid rgba(110,232,90,.45);border-radius:18px;background:linear-gradient(180deg,rgba(110,232,90,.07),rgba(11,20,26,.6));font-family:Outfit,sans-serif}.igw>.igl{width:34px;height:34px;color:#6ee85a;flex:none}.igt{flex:1;display:flex;flex-direction:column;gap:2px}.igt b{color:var(--ink);font-size:18px}.igt span{color:var(--mut);font-size:15px}.igk{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid #6ee85a;border-radius:999px;color:#6ee85a;font-weight:600;text-decoration:none;white-space:nowrap}.igk:hover,.igk:focus-visible{background:rgba(110,232,90,.12)}.igb[hidden],.igf[hidden]{display:none}.igf a{display:inline-flex;align-items:center;gap:6px}.igf .igl{width:16px;height:16px}
+@media(max-width:720px){.igb{padding:18px 16px}.igw{flex-wrap:wrap;gap:12px;padding:14px 16px}.igk{flex-basis:100%;justify-content:center}}
+</style>
+<script src="config.js"></script>
+<script>
+/* Fenster öffnen: am Computer als Modal, am Handy als "Blatt" im Seitenfluss,
+   damit normales Scrollen der Seite funktioniert (auch in App-Vorschauen). */
+window.ghOpen=function(d){
+  var D=document,coarse=matchMedia("(pointer:coarse)").matches||innerWidth<=720;
+  if(!coarse){d.showModal();d.scrollTop=0;return}
+  var bd=D.getElementById("shbd");
+  if(!bd){bd=D.createElement("div");bd.id="shbd";bd.hidden=true;D.body.appendChild(bd);bd.addEventListener("click",function(){D.querySelectorAll("dialog.sheet[open]").forEach(function(x){x.close()})})}
+  var y=scrollY;d.classList.add("sheet");d.style.top=(y+8)+"px";if(d.open)d.close();d.show();bd.hidden=false;d.setAttribute("aria-modal","true");ghInert();
+  try{var f=d.querySelector("button,[href],input,select,textarea,[tabindex]");if(f)f.focus({preventScroll:true})}catch(e){}
+  d.addEventListener("close",function h(){d.removeEventListener("close",h);d.classList.remove("sheet");d.removeAttribute("aria-modal");d.style.top="";if(!D.querySelector("dialog.sheet[open]"))bd.hidden=true;ghInert();scrollTo(0,y)});
+};
+/* Solange ein Blatt offen ist, ist der Rest der Seite für Tastatur und Screenreader gesperrt */
+function ghInert(){var D=document,open=[].slice.call(D.querySelectorAll("dialog.sheet[open]")),top=open[open.length-1];
+  [].forEach.call(D.body.children,function(el){var keep=!top||el===top||el.id==="shbd"||el.id==="toast"||el.id==="shbox"||el.tagName==="SCRIPT";if(keep)el.removeAttribute("inert");else el.setAttribute("inert","")})}
+addEventListener("keydown",function(e){if(e.key==="Escape"){if(document.querySelector(".lb:not([hidden])"))return;var o=document.querySelector("dialog.sheet[open]");if(o)o.close()}});
+</script>
+
+<script>
+/* ===== Anonyme Nutzungsstatistik (Zugang zu Supabase steht in config.js) =====
+   Keine Cookies, keine IP, keine Besucher-ID. Gezählt wird nur, was angeklickt wird. */
+(function(){
+  var W=window,D=document,N=0,MAX=80;
+  var day=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Zurich"});
+  var hour=+new Date().toLocaleString("en-GB",{timeZone:"Europe/Zurich",hour:"2-digit",hour12:false})%24;
+  var wd=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Zurich"})).getDay();
+  var dev=matchMedia("(max-width:720px)").matches?"handy":(matchMedia("(pointer:coarse)").matches?"tablet":"computer");
+  var seen=null;try{seen=localStorage.getItem("gh-seen");localStorage.setItem("gh-seen",day)}catch(e){}
+  var visit=!seen?"neu":(seen===day?"heute_schon":"wiederkehrend");
+  var ref="";try{if(D.referrer){var h=new URL(D.referrer).hostname.replace(/^www\./,"");if(h&&h!==location.hostname)ref=h}}catch(e){}
+  try{var q=new URLSearchParams(location.search);if(q.get("von"))ref="von:"+q.get("von").slice(0,20)}catch(e){}
+  var lang=function(){return D.documentElement.lang==="en"?"en":"de"};
+  W.ghT=function(type,item,val){
+    if(N++>MAX)return;
+    var e={day:day,hour:hour,wd:wd,type:String(type).slice(0,20),item:item==null?null:String(item).slice(0,40),lang:lang(),dev:dev,visit:type==="view"?visit:null,ref:type==="view"?(ref||null):null,val:val==null?null:Math.round(val)};
+    var c=W.GH_SB;
+    if(c&&c.url&&c.key){
+      try{fetch(c.url+"/rest/v1/events",{method:"POST",keepalive:true,headers:{apikey:c.key,Authorization:"Bearer "+c.key,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(e)}).catch(function(){})}catch(x){}
+    }else{
+      try{var a=JSON.parse(localStorage.getItem("gh-stat-test")||"[]");e.ts=Date.now();a.push(e);localStorage.setItem("gh-stat-test",JSON.stringify(a.slice(-500)))}catch(x){}
+    }
+  };
+  W.addEventListener("DOMContentLoaded",function(){
+    W.ghT("view",location.pathname.replace(/^.*\//,"")||"index.html");
+    var secs=["top","spotlight","games","shop","story","contact"],done={};
+    if("IntersectionObserver" in W){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting&&!done[x.target.id]){done[x.target.id]=1;W.ghT("section",x.target.id)}})},{threshold:.35});
+      secs.forEach(function(id){var el=D.getElementById(id);if(el)io.observe(el)})}
+    D.addEventListener("click",function(ev){
+      var b=ev.target.closest&&ev.target.closest("a,button");if(!b)return;
+      var card=b.closest("article[id^=g-]"),gid=card?card.id.slice(2):(D.getElementById("dlg")&&D.getElementById("dlg").open&&W._curGame)||null;
+      var href=b.getAttribute("href")||"";
+      if(b.dataset&&b.dataset.ig)return;if(b.target==="_blank"&&/^https?:/.test(href)){var host="";try{host=new URL(href).hostname.replace(/^www\./,"")}catch(x){}W.ghT("play_link",gid||(b.closest("#plm")?host:host));return}
+      if(b.id==="obtn"&&b.getAttribute("aria-disabled")==="true"){W.ghT("bestell_ohne_haken","dino");return}
+      if(/^mailto:/.test(href)){W.ghT("mail",/Bestellung/.test(href)?"bestellung":/Anfrage/.test(href)?"anfrage":"kontakt");return}
+      if(b.dataset.gp){W.ghT("gameplay",b.dataset.gp);return}
+      if(b.dataset.lb){W.ghT("screenshot",gid);return}
+      if(b.id==="rex"){W.ghT("rexi","klick");return}
+      if(b.id==="pls"){W.ghT("menu","spielbar");return}
+      if(b.id==="clock"){W.ghT("tageszeit","klick");return}
+      if(b.id==="sbtn"){W.ghT("bestellen_spotlight","dino");return}
+      if(b.id==="l-de"||b.id==="l-en"){W.ghT("sprache",b.id.slice(2));return}
+      if(b.dataset.f!==undefined){W.ghT("filter",({"-1":"alle","9":"spielbar","0":"samen","1":"keimling","2":"wachsend","3":"bluete"})[b.dataset.f]||b.dataset.f);return}
+      if(b.closest("nav")&&href.charAt(0)==="#"){W.ghT("nav",href.slice(1));return}
+      if(/^datenschutz\.html/.test(href)){W.ghT("nav","datenschutz");return}
+      if(/kaufbedingungen/.test(href)){W.ghT("nav","kaufbedingungen");return}
+      if(b.closest(".hero")&&href.charAt(0)==="#"){W.ghT("hero_btn",href.slice(1));return}
+    },true);
+  });
+})();
+</script>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="img/mark.webp" alt="">Greenhouse Games</a>
+  <div class="links">
+    <a href="#games" data-t="nGames">Spiele</a><a href="#shop" data-t="nShop">Werkstatt</a><a href="#story" data-t="nStory">Über mich</a><a href="#contact" data-t="nContact">Kontakt</a>
+  </div>
+  <div class="lang" role="group" aria-label="Language"><button id="l-de" aria-pressed="true">DE</button><button id="l-en" aria-pressed="false">EN</button></div>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div class="head">
+    <div>
+      <h1 data-t="hTitle">Kleine Spiele, gewachsen in Richenthal.</h1>
+      <div class="cta"><a class="btn pri" href="#games" data-t="hCta1">Spiele entdecken</a><a class="btn" href="#story" data-t="hCta2">Wie alles begann</a><button class="btn shr" data-share="" aria-label="Teilen"><svg class="shi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span data-t="shBtn">Teilen</span></button></div>
+    </div>
+    <div>
+      <p data-t="hSub">Greenhouse Games ist mein Gewächshaus für Spiele. Jede Pflanze ist ein Spiel: manche sind erst ein Samen, andere wachsen schon kräftig und sind spielbar. Tippe auf einen Topf und giess ihn.</p>
+      <div class="facts" id="facts" style="margin-top:18px"></div><div class="plw"><button class="pls" id="pls" aria-expanded="false" aria-controls="plm"></button><div class="plm" id="plm" hidden></div></div>
+    </div>
+  </div>
+  <div class="sw" id="sw"><div class="scene" id="scene" role="group" aria-label="Gewächshaus">
+    <div class="sign"><img src="img/logo-t.webp" alt="Greenhouse Games"></div>
+    <button class="clock" id="clock" title="Tageszeit wechseln"></button>
+    <button class="rex" id="rex" hidden aria-label="Rexi"><span class="hit"></span><img class="rc" src="img/rex-calm.webp" alt=""><img class="rr" src="img/rex-roar.webp" alt=""></button>
+    <div id="bench"></div>
+    <button class="say" id="say" aria-live="polite" hidden><span id="sayt"></span></button>
+    <button class="scpl" id="scpl"></button>
+    <button class="wtip" id="wtip" hidden><img src="img/can-cur2.png" alt=""><span id="wtipt"></span></button>
+  </div></div>
+  <p class="wbar"><img src="img/can-cur2.png" alt=""><span class="wdr" id="wdr" aria-hidden="true"></span><span class="wcnt"><b id="wleft">10</b> <span data-t="wUnit">von 10 Kannen heute</span></span><span class="wtx" data-t="wTx">Giess die Spiele, auf die du dich am meisten freust. Je mehr Wasser ein Spiel bekommt, desto eher baue ich es weiter.</span></p>
+</div></header>
+
+<section class="igb" id="igb" hidden aria-labelledby="igbh"><div class="igw"><svg class="igl" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="currentColor"/></svg><div class="igt"><b id="igbh" data-t="igH">Folge uns auf Instagram</b><span data-t="igS">🦖 Rexi, neue Spiele &amp; jeden Monat der Giess-Champion</span></div><a class="igk" href="https://www.instagram.com/greenhouse_games/" target="_blank" rel="noopener" data-ig="band"><span data-t="igBtn">@greenhouse_games folgen</span></a></div></section>
+
+<section class="spot band" id="spotlight"><div class="wrap">
+  <div class="scr"><video id="sv" src="video/dino.mp4" poster="video/dino-poster.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="live" data-t="spLive">Echte Spielszene</span></div>
+  <div>
+    <span class="kick" data-t="spKick">Spotlight · Jetzt erhältlich</span>
+    <h2 data-t="spTitle">Dino Zahlencomputer</h2>
+    <p class="sub" data-t="spSub">Das Mathe-Abenteuer, in dem dein Kind der Held ist.</p>
+    <ul><li data-t="spL1">6 Länder voller Dinos, Vulkane und Rätsel</li><li data-t="spL2">Plus und Minus bis 20, für die 1. Klasse</li><li data-t="spL3">Personalisiert mit Name und Foto deines Kindes</li></ul>
+    <div class="acts" style="margin-top:0"><button class="pri" data-play="dino" data-t="dDemo">Gratis-Demo spielen</button><button id="sbtn" data-t="spCta">Bestellen · ab CHF 9</button></div>
+  </div>
+</div></section>
+
+<section class="games band" id="games"><div class="wrap">
+  <div class="sec">
+    <div><h2 data-t="gTitle">Im Gewächshaus</h2><p data-t="gSub">Spielen, anschauen, herunterladen. Und bei Spielen, die noch wachsen: giessen. So siehst du, worauf andere warten, und ich weiss, woran ich weiterbaue.</p></div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="shop band" id="shop"><div class="wrap">
+  <div class="sec"><div><h2 data-t="sTitle">Die Werkstatt</h2><p data-t="sSub">Neben meinen eigenen Spielen baue ich Spiele und Websites auf Bestellung: für dein Kind, deinen Verein, dein Geschäft oder deinen Anlass.</p></div></div>
+  <div class="grid2">
+    <div class="panel" id="dino">
+      <img class="gal" src="shots/dino-0.webp" loading="lazy" data-shot="dino" data-n="3" data-k="0" alt="Dino Zahlencomputer: Rechenaufgabe mit T-Rex" style="width:100%;border-radius:14px;border:1px solid var(--line);cursor:pointer">
+      <h3 data-t="dTitle">Dino Zahlencomputer: dein Kind als Held</h3>
+      <p data-t="dText">Ein Mathe-Abenteuer für die 1. Klasse. Dein Kind reist mit seinem T-Rex-Freund durch sechs Länder, rechnet Plus und Minus bis 20, sammelt Dino-Babys und bekommt am Schluss eine Urkunde. Gespielt wird am Computer oder Tablet.</p>
+      <div class="pk"><div><b data-t="pk1">Standard</b><span class="pr">CHF 9</span><span data-t="pk1s">6 Länder, 36 Levels, 6 Bosse, 18 Dino-Babys zum Sammeln, Meister-Stufe, Urkunde mit Namen und Eltern-Übersicht</span></div><div class="hi"><b data-t="pk2">All-in</b><span class="pr">CHF 39</span><span data-t="pk2s">Dein Kind als Comic-Held aus seinem Foto, Dino-Spielplatz und eine persönliche Botschaft von Mama, Papa oder Gotti/Götti</span></div></div>
+      <p class="upg" data-t="pkUp">Schon Standard gekauft? Upgrade auf All-in für CHF 30.</p>
+      <div class="steps">
+        <div><svg viewBox="0 0 44 44"><rect x="6" y="10" width="32" height="24" rx="5" fill="none" stroke="#6ee85a" stroke-width="3"/><circle cx="22" cy="22" r="6" fill="#d6ff3d"/></svg><b data-t="d1">Bestellen</b><span data-t="d1s">Paket wählen, E-Mail senden</span></div>
+        <div><svg viewBox="0 0 44 44"><rect x="6" y="11" width="32" height="22" rx="4" fill="none" stroke="#6ee85a" stroke-width="3"/><path d="M6 18h32" stroke="#6ee85a" stroke-width="3"/><rect x="11" y="24" width="9" height="4" rx="1.5" fill="#d6ff3d"/></svg><b data-t="d2">Bezahlen</b><span data-t="d2s">TWINT oder QR-Rechnung. Bei All-in baue ich dein Kind ins Spiel</span></div>
+        <div><svg viewBox="0 0 44 44"><path d="M22 6v22M13 20l9 9 9-9" stroke="#16c9a6" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="8" y="33" width="28" height="5" rx="2" fill="#6ee85a"/></svg><b data-t="d3">Download</b><span data-t="d3s">Link per E-Mail, läuft offline auf Computer und Tablet</span></div>
+      </div>
+      <p class="offl"><span aria-hidden="true">💾</span> <span data-t="dOff"><b>Läuft offline, ohne Installation:</b> eine Datei, einmal herunterladen, beliebig oft spielen.</span></p>
+      <details class="faq"><summary data-t="fqT">Häufige Fragen</summary>
+        <div><b data-t="fq1">Auf welchen Geräten läuft es?</b><p data-t="fq1a">Im Browser auf Computer, Laptop und Android-Tablet, am besten mit Chrome oder Edge. Auf dem Handy geht es auch, ist aber sehr klein.</p></div>
+        <div><b data-t="fq2">Brauche ich Internet oder ein Konto?</b><p data-t="fq2a">Nein. Nach dem Download läuft das Spiel ohne Internet, ohne Installation und ohne Konto.</p></div>
+        <div><b data-t="fq3">Wo wird der Spielstand gespeichert?</b><p data-t="fq3a">Im Browser auf deinem Gerät. Im Eltern-Bereich kannst du ihn unter «Spielstand sichern» als Datei speichern, damit er nicht verloren geht, wenn du den Verlauf löschst. Mit «Spielstand laden» holst du ihn zurück, auch auf einem anderen Gerät.</p></div>
+        <div><b data-t="fq4">Wann bekomme ich das Spiel?</b><p data-t="fq4a">Standard innert 2 Arbeitstagen nach der Zahlung, All-in innert 7 Arbeitstagen, sobald Zahlung und Fotos da sind. Der Download-Link ist 30 Tage gültig.</p></div>
+        <div><b data-t="fq5">Kann ich es vorher ausprobieren?</b><p data-t="fq5a">Ja, mit der Gratis-Demo. So siehst du, ob es auf deinem Gerät läuft und deinem Kind gefällt.</p></div>
+      </details>
+      <p class="pay"><span aria-hidden="true">💳</span> <span data-t="dPay">Bezahlen per TWINT oder QR-Rechnung. Den Download-Link bekommst du nach Zahlungseingang.</span></p>
+      <div class="ord" id="ord">
+        <div class="ordpk" role="radiogroup" aria-label="Paket">
+          <label><input type="radio" name="opk" value="std" checked> <span data-t="oStd">Standard · CHF 9</span></label>
+          <label><input type="radio" name="opk" value="all"> <span data-t="oAll">All-in · CHF 39</span></label>
+          <label><input type="radio" name="opk" value="upg"> <span data-t="oUpg">Upgrade · CHF 30</span></label>
+        </div>
+        <label class="chk"><input type="checkbox" id="oagb"> <span><span data-t="oAgb1">Ich akzeptiere die</span> <a href="dino/kaufbedingungen.html" target="_blank" rel="noopener" data-t="oAgbL">Kaufbedingungen</a><span data-t="oAgb3">.</span></span></label>
+        <p class="odsn"><span data-t="oDs1">Wie ich deine Daten bearbeite, steht in der</span> <a href="datenschutz.html#bestellung" target="_blank" rel="noopener" data-t="oDsL">Datenschutzerklärung</a>.</p>
+        <label class="chk" id="ofotow" hidden><input type="checkbox" id="ofoto"> <span data-t="oFoto">Ich bin für das abgebildete Kind sorgeberechtigt und habe das Einverständnis aller weiteren abgebildeten Personen. Ich bin einverstanden, dass die Fotos und die Sprachnachricht nur für die Erstellung dieses Spiels verwendet werden, dafür auch durch einen KI-Bilddienst (Google Gemini, USA). Sie werden nicht weitergegeben und 30 Tage nach der Lieferung gelöscht.</span></label>
+        <div class="acts"><button class="pri" data-play="dino" data-t="dDemo">Gratis-Demo spielen</button><a class="btn" id="obtn" href="mailto:info@greenhouse-games.com?subject=Bestellung%20Dino%20Zahlencomputer" aria-disabled="true" data-t="dCta">Bestellen</a><span class="mail">info@greenhouse-games.com</span></div>
+        <p class="ohint" id="ohint" hidden data-t="oHint">Bitte zuerst das Häkchen setzen.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <h3 data-t="vTitle">Spiele und Websites für Vereine</h3>
+      <p data-t="vText">Für die St. Niklausgesellschaft Uffikon habe ich die ganze Website gebaut und dazu das Spiel «Eseli hilft dem Samichlaus»: ein Fangspiel mit Dorfkulisse und Bestenliste fürs ganze Dorf.</p><p class="web" data-t="vWeb">Du brauchst eine schlichte, aber hochwertige Website für deinen Verein oder dein Geschäft? Oder ein Spiel wie das Eseli? Schreib mir.</p>
+      <img src="shots/eseli-2.webp" alt="Eseli hilft dem Samichlaus: Spielszene mit Samichlaus, Kirche und Eseli" style="width:100%;border-radius:14px;border:1px solid var(--line);margin-top:auto" loading="lazy">
+      <div class="refk">
+        <p class="rk-h"><span data-t="rkH1">Die ersten</span> <span data-s="tage">27</span> <span data-t="rkH2">Tage in Uffikon (ca. 750 Einwohner)</span></p>
+        <div class="rk"><div><b data-s="runden">901</b><span data-t="rk1">gespielte Runden</span></div><div><b data-s="geraete">101</b><span data-t="rk2">Geräte im Dorf</span></div><div><b data-s="stunden">20+ h</b><span data-t="rk3">Spielzeit</span></div><div><b data-s="sack">92 %</b><span data-t="rk4">schaffen den leeren Sack</span></div></div>
+        <button class="rk-more" id="refbtn" data-t="rkMore">Ganze Bilanz ansehen →</button>
+      </div>
+      <div class="acts"><a class="btn pri" href="https://www.sng-uffikon.ch/spiel.html" target="_blank" rel="noopener" data-t="vCta">Eseli-Spiel spielen ↗</a><a class="btn" href="https://www.sng-uffikon.ch" target="_blank" rel="noopener" data-t="vSite">SNG-Website ansehen ↗</a><a class="btn" href="mailto:info@greenhouse-games.com?subject=Anfrage%20Website%20oder%20Spiel" data-t="vAsk">Anfragen</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="story band" id="story"><div class="wrap">
+  <div class="me">
+    <img src="img/avatar.webp" loading="lazy" alt="Steff, Greenhouse Games" width="340" height="340">
+    <div>
+      <h2 data-t="mTitle">Hoi, ich bin Steff.</h2>
+      <p data-t="mP1">Ich bin Marketingfachmann, Familienvater und Hobby-Entwickler aus Richenthal im Kanton Luzern. Programmieren habe ich nie gelernt. Meine Spiele entstehen im Gespräch mit künstlicher Intelligenz: Ich bringe die Idee, das Spielgefühl und viele Tests auf dem Handy, die KI schreibt den Code.</p>
+      <p data-t="mP2">Auch im echten Leben bin ich Hobby-Gärtner. Daher kommt die Idee zu Greenhouse Games: Was im Garten funktioniert, funktioniert auch mit Spielen. Ideen werden gesät, gegossen und dürfen wachsen, bis sie blühen.</p>
+    </div>
+  </div>
+  <div class="tl">
+  <h3 data-t="tlT">Wie alles begann</h3>
+  <div class="time">
+    <div><div class="pi"><img src="img/plant-0b.webp" alt=""></div><i data-t="d1d">August 2026</i><b data-t="t2">Fünfkampf für den TV Uffikon</b><span data-t="t2s">Das erste Spiel: 15 Disziplinen und eine Vereins-Bestenliste. Der ganze Verein spielt mit.</span></div>
+    <div><div class="pi"><img src="img/plant-1b.webp" alt=""></div><i data-t="d2d">September 2026</i><b data-t="t1">Schafe in den Stall!</b><span data-t="t1s">Unsere eigenen Ouessantschafe als Familienspiel.</span></div>
+    <div><div class="pi"><img src="img/plant-2b.webp" alt=""></div><i data-t="d3d">November 2026</i><b data-t="t3">Wortkette</b><span data-t="t3s">Die erste richtige App, mit Online-Duellen und Bestenlisten. Bald im Play Store.</span></div>
+    <div><div class="pi"><img src="img/plant-3b.webp" alt=""></div><i data-t="d5d">November 2026</i><b data-t="t5">Eseli hilft dem Samichlaus</b><span data-t="t5s">Das erste Spiel fürs ganze Dorf: 901 Runden in 27 Tagen, auf über 100 Geräten.</span></div>
+    <div><div class="pi"><img src="img/plant-3b.webp" alt=""></div><i data-t="d4d">Dezember 2026</i><b data-t="t4">Greenhouse Games</b><span data-t="t4s">Alle Spiele unter einem Dach.</span></div>
+  </div>
+  <p class="more" data-t="tlMore">… und das Gewächshaus wächst weiter.</p>
+  </div>
+</div>
+</div></section>
+
+<section class="notify band" id="contact"><div class="wrap">
+  <div class="panel">
+    <div><h3 data-t="nTitle">Wenn etwas blüht, sag ich dir Bescheid.</h3><p data-t="nSub" style="margin-top:6px">Höchstens eine E-Mail pro neuem Spiel. Kein Spam.</p></div>
+    <form id="nf"><input id="em" type="email" required placeholder="name@beispiel.ch" aria-label="E-Mail"><button class="pri" type="submit" data-t="nBtn">Benachrichtigen</button><span id="thx" role="status" aria-live="polite" hidden></span><p class="pnote"><span data-t="nPriv">Deine Adresse nutze ich nur dafür und gebe sie nie weiter.</span> <a href="datenschutz.html" data-t="fPriv">Datenschutz</a></p></form>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><img src="img/logo.webp" alt="Greenhouse Games Logo" loading="lazy"><span data-t="fClaim">Kleine Spiele aus Richenthal.</span></div>
+  <div><b data-t="fImp">Impressum</b>Greenhouse Games<br><span data-t="fOwn">Inhaber:</span> Stefan Kaufmann<br>Halde 12<br>6263 Richenthal, Schweiz<br><a href="mailto:info@greenhouse-games.com">info@greenhouse-games.com</a></div>
+  <div><b data-t="fLinks">Links</b><a href="#games" data-t="nGames">Spiele</a><br><a href="#shop" data-t="nShop">Werkstatt</a><br><a href="datenschutz.html" data-t="fPriv">Datenschutz</a><br><a href="dino/kaufbedingungen.html" data-t="fAgb">Kaufbedingungen</a><br><span class="igf" hidden><a href="https://www.instagram.com/greenhouse_games/" target="_blank" rel="noopener" data-ig="footer" aria-label="Instagram @greenhouse_games"><svg class="igl" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="currentColor"/></svg>@greenhouse_games</a><br></span>© 2026 Greenhouse Games</div>
+</div></footer>
+
+<dialog id="pld" aria-labelledby="pldh"><div class="pldw"><button class="x" id="pldx" aria-label="Schliessen">✕</button><h3 id="pldh">Sofort spielbar</h3><div class="plm pll" id="pll"></div></div></dialog>
+<dialog id="refd" aria-labelledby="refh"><div class="rd" id="rd"></div></dialog>
+<dialog id="pd" aria-labelledby="pdn"><div class="pbar"><span class="dt" id="dtm"></span><span class="pn" id="pdn"></span><button class="x" id="px" data-t="close">Schliessen</button></div><div class="pload" id="pload" hidden><span></span><b data-t="dLoad">Demo lädt …</b></div><iframe id="pf" title="Demo" allow="fullscreen; autoplay"></iframe><div class="tu" id="tu" hidden><div><img id="tuimg" src="img/plant-2b.webp" alt=""><h2 id="tuh">Demo zu Ende</h2><p id="tup"></p><p class="wmsg" id="tuwm"></p><div class="acts"><button class="pri" id="tun"></button><button id="tuw"></button><button id="tuc"></button></div></div></div></dialog>
+<dialog id="dlg" aria-labelledby="mdh"><div class="md" id="md"></div></dialog>
+
+<script>
+{
+const T={
+de:{stage:["Samen","Keimling","Wachsend","Blüte"],all:"Alle",play:"Jetzt spielen",proto:"Prototyp spielen",more:"Tippe aufs Bild für mehr",details:"Details",share:"Teilen",shCopied:"Link kopiert ✓",notify:"Benachrichtigen",water:"Giessen",soon:"Bald im Play Store",facts:["Spiele im Gewächshaus","Spiele jetzt spielbar","Entwickler"],soonS:"bald",plWeb:"Im Browser, auch am Handy",plDemo:"Demo im Browser",plDino:"Gratis-Demo, Computer & Tablet",pl:"Spielbar",xpl:"Ausserdem spielbar aus der Werkstatt:",xDino:"Dino Zahlencomputer (Demo)",xEseli:"Eseli hilft dem Samichlaus",feat:"Das steckt drin",cT:"Hey, wie gefällt dir das Game? 😉",cTi:"Wie gefällt dir die Idee? 💡",cTs:"Worauf freust du dich am meisten? 🌱",cTexts:"Was wünschst du dir, wenn das Spiel erscheint?",cTexti:"Was wünschst du dir? Ideen sind willkommen.",cSub:"Dein Kommentar erscheint, sobald ich ihn freigegeben habe. Kein Spam, keine Links.",cName:"Dein Name",cText:"Was gefällt dir, was fehlt noch?",cSend:"Absenden",cNone:"Noch keine Kommentare. Sei die oder der Erste!",cWait:"wartet auf Freigabe",cOk:"Danke! Dein Kommentar wird nach der Freigabe sichtbar.",cOff:"Kommentare sind in dieser Vorschau nicht verfügbar.",eName:"Bitte gib einen Namen mit 2 bis 20 Zeichen ein.",eText:"Bitte schreib 3 bis 300 Zeichen.",eLink:"Links und E-Mail-Adressen sind nicht erlaubt.",eWord:"Bitte freundlich bleiben.",eFast:"Langsam, bitte einen Moment warten.",eRate:"Du hast gerade kommentiert. Bitte warte eine Minute.",eDup:"Diesen Kommentar hast du schon geschickt.",eStar:"Bitte vergib 1 bis 5 Sterne.",approve:"Freigeben",del:"Löschen",pend:"warten auf Freigabe",dLeft:"Demo",dUp:"Die Demo-Zeit ist für heute um",dUpTx:"Hat es dir gefallen? Die Vollversion ist in Arbeit. Lass dich benachrichtigen, wenn sie erscheint, oder giess die Pflanze, damit ich weiss, dass du darauf wartest. Morgen kannst du wieder 3 Minuten spielen.",dNotify:"Benachrichtige mich",dWater:"Giessen",dWatered:"Gegossen! Diese Pflanze hat jetzt {n}× Wasser bekommen. Du hast heute noch {l} Kannen.",dClose:"Schliessen",wEmpty:"Deine Giesskanne ist für heute leer. Morgen gibt es frisches Wasser!",rexSay:"<b>ROOAAAR!</b> Ich bin Rexi.<br>Neu: Dino Zahlencomputer",rexGo:"Ansehen →",thx:"Danke! Die Anmeldung wird beim Go-live der Website aktiviert.",sErr:"Das hat leider nicht geklappt. Bitte prüf die Adresse oder versuch es später nochmals.",thxLive:"Danke! Ich melde mich, sobald etwas Neues blüht.",sthxLive:"Vorgemerkt! Du hörst von mir, sobald der Dino Zahlencomputer bestellbar ist.",sthx:"Vorgemerkt! Du hörst von mir, sobald der Dino Zahlencomputer bestellbar ist. (Die Anmeldung wird beim Go-live der Website aktiviert.)",watered:"gegossen",bloomFull:"in voller Blüte",oLic:"Upgrade für deine Lizenz",bloomRaised:"Mit {n} Kannen grossgezogen",wTip:"Kannen · Tipp auf einen Topf",wMonth:"{n} im {m}",champT:"Giess-Champion {m}",newB:"Neu",champSay:"Giess-Champion {m}: {g}! 🏆 Wer holt den nächsten Pokal?",newSay:"Neu im Gewächshaus: {g}! Giess es als Erste oder Erster 💧"},
+en:{stage:["Seed","Sprout","Growing","Bloom"],all:"All",play:"Play now",proto:"Play prototype",more:"Tap the image for more",details:"Details",share:"Share",shCopied:"Link copied ✓",notify:"Notify me",water:"Water",soon:"Coming to Google Play",facts:["games in the greenhouse","games playable now","developer"],soonS:"soon",plWeb:"In the browser, also on mobile",plDemo:"Demo in the browser",plDino:"Free demo, computer & tablet",pl:"Playable",xpl:"Also playable from the workshop:",xDino:"Dino Number Computer (demo)",xEseli:"Donkey helps Santa Claus",feat:"What's inside",cT:"Hey, how do you like the game? 😉",cTi:"How do you like the idea? 💡",cTs:"What are you looking forward to most? 🌱",cTexts:"What do you wish for when the game comes out?",cTexti:"What would you wish for? Ideas are welcome.",cSub:"Your comment appears once I have approved it. No spam, no links.",cName:"Your name",cText:"What do you like, what is missing?",cSend:"Send",cNone:"No comments yet. Be the first!",cWait:"awaiting approval",cOk:"Thanks! Your comment will be visible after approval.",cOff:"Comments are not available in this preview.",eName:"Please enter a name with 2 to 20 characters.",eText:"Please write 3 to 300 characters.",eLink:"Links and email addresses are not allowed.",eWord:"Please keep it friendly.",eFast:"Slow down, please wait a moment.",eRate:"You just commented. Please wait a minute.",eDup:"You already sent this comment.",eStar:"Please give 1 to 5 stars.",approve:"Approve",del:"Delete",pend:"awaiting approval",dLeft:"Demo",dUp:"Demo time is up for today",dUpTx:"Did you enjoy it? The full version is in the works. Get notified when it is out, or water the plant so I know you are waiting for it. Tomorrow you can play another 3 minutes.",dNotify:"Notify me",dWater:"Water",dWatered:"Watered! This plant has now had water {n}×. You have {l} cans left today.",dClose:"Close",wEmpty:"Your watering can is empty for today. Fresh water tomorrow!",rexSay:"<b>ROOAAAR!</b> I'm Rexi.<br>New: Dino Number Computer",rexGo:"Take a look →",thx:"Thanks! Sign-up goes live with the website.",sErr:"That didn't work. Please check your address or try again later.",thxLive:"Thanks! I'll let you know when something new blooms.",sthxLive:"Reserved! I'll let you know as soon as it can be ordered.",sthx:"Reserved! I'll let you know as soon as it can be ordered. (Sign-up goes live with the website.)",watered:"watered",bloomFull:"in full bloom",oLic:"Upgrade for your licence",bloomRaised:"Raised with {n} cans",wTip:"cans · Tap a pot",wMonth:"{n} in {m}",champT:"Watering champion {m}",newB:"New",champSay:"Watering champion {m}: {g}! 🏆 Who wins the next cup?",newSay:"New in the greenhouse: {g}! Be the first to water it 💧"}};
+const S={
+en:{nGames:"Games",nShop:"Workshop",shBtn:"Share",nStory:"About",nContact:"Contact",hTitle:"Small games, grown in Richenthal.",hCta1:"Explore the games",hCta2:"How it all began",hSub:"Greenhouse Games is my greenhouse for games. Every plant is a game: some are still a seed, others are growing strong and already playable. Tap a pot to water it.",gTitle:"In the greenhouse",gSub:"Play, watch, download. And for games that are still growing: water them, so I know what you are waiting for.",gNote:"Draft: images are placeholders, watering only counts on this device for now.",sTitle:"The workshop",sSub:"Besides my own games I build games and websites to order: for your child, your club, your business or your event.",dTitle:"Dino Number Computer: your child as the hero",dText:"A maths adventure for first graders. Your child travels through six lands with a T-Rex friend, adds and subtracts up to 20, collects dino babies and earns a certificate at the end. Played on a computer or tablet.",d1:"Order",d1s:"Choose a package, send the email",d2:"Pay",d2s:"TWINT or QR bill. With All-in I build your child into the game",d3:"Download",d3s:"Link by email, runs offline on computer and tablet",dOff:"Runs offline, no installation: one file, download once, play as often as you like.",fqT:"Frequently asked questions",fq1:"Which devices does it run on?",fq1a:"In the browser on computers, laptops and Android tablets, ideally with Chrome or Edge. It also works on phones, but it is very small.",fq2:"Do I need internet or an account?",fq2a:"No. After the download the game runs without internet, without installation and without an account.",fq3:"Where is progress saved?",fq3a:"In the browser on your device. In the parents' area (Eltern-Bereich) you can save it as a file under «Spielstand sichern» so it isn't lost if you clear your browsing history. Use «Spielstand laden» to restore it, even on another device.",fq4:"When do I get the game?",fq4a:"Standard within 2 working days of payment, All-in within 7 working days once payment and photos have arrived. The download link is valid for 30 days.",fq5:"Can I try it first?",fq5a:"Yes, with the free demo. That way you can check that it runs on your device and that your child likes it.",dCta:"Order",pkUp:"Already bought Standard? Upgrade to All-in for CHF 30.",oStd:"Standard · CHF 9",oAll:"All-in · CHF 39",oUpg:"Upgrade · CHF 30",oAgb1:"I accept the",oAgbL:"terms of sale",oAgb3:".",oDs1:"How I handle your data is explained in the",oDsL:"privacy policy",oFoto:"I have parental responsibility for the child shown and the consent of everyone else shown. I agree that the photos and the voice message are used only to create this game, including by an AI image service (Google Gemini, USA). They are not passed on and are deleted 30 days after delivery.",oHint:"Please tick the box first.",fAgb:"Terms of sale",igH:"Follow us on Instagram",igS:"🦖 Rexi, new games & the Watering Champion every month",igBtn:"Follow @greenhouse_games",dDemo:"Play free demo",pk1:"Standard",pk1s:"6 lands, 36 levels, 6 bosses, 18 dino babies to collect, master level, certificate with name and parents' overview",pk2:"All-in",pk2s:"Your child as a comic hero from their photo, dino playground and a personal message from mum, dad or godparent",vTitle:"Games and websites for clubs",vText:"For the St. Nicholas society of Uffikon I built the whole website plus the game «Donkey helps Santa Claus»: a catching game with the village as backdrop and a leaderboard for the whole village.",vWeb:"Need a simple but high-quality website for your club or business? Or a game like the donkey? Write to me.",vSite:"View the SNG website ↗",vAsk:"Get in touch",vCta:"Play the donkey game ↗",mTitle:"Hi, I'm Steff.",mP1:"I'm a marketing specialist, a dad and a hobby developer from Richenthal in central Switzerland. I never learned to code. My games are made in conversation with artificial intelligence: I bring the idea, the feel of the game and lots of testing on my phone, the AI writes the code.",mP2:"In real life I'm a hobby gardener too. That's where the idea for Greenhouse Games comes from: what works in the garden works for games as well. Ideas are sown, watered and allowed to grow until they bloom.",t1:"Sheep into the barn!",t1s:"Our own Ouessant sheep as a family game.",t2:"Pentathlon for TV Uffikon",t2s:"The first game: 15 events and a club leaderboard. The whole club plays along.",t3:"Wortkette",t3s:"The first real app, with online duels and leaderboards. Coming soon to Google Play.",t4:"Greenhouse Games",t4s:"All games under one roof.",d5d:"November 2026",t5:"Eseli hilft dem Samichlaus",t5s:"The first game for the whole village: 901 rounds in 27 days, on more than 100 devices.",tlT:"How it all began",tlMore:"… and the greenhouse keeps growing.",d1d:"August 2026",d2d:"September 2026",d3d:"November 2026",d4d:"December 2026",nTitle:"When something blooms, I'll let you know.",nSub:"At most one email per new game. No spam.",nBtn:"Notify me",fClaim:"Small games from Richenthal.",fImp:"Imprint",dPay:"Pay by TWINT or Swiss QR bill. You get the download link once payment has arrived.",rkH1:"The first",rkH2:"days in Uffikon (about 750 residents)",rk1:"rounds played",rk2:"devices in the village",rk3:"play time",rk4:"empty the sack",rkMore:"See the full report →",dLoad:"Loading demo …",nPriv:"I only use your address for this and never pass it on.",fOwn:"Owner:",fLinks:"Links",fPriv:"Privacy",close:"Close",spLive:"Real gameplay",spKick:"Spotlight · Available now",spTitle:"Dino Number Computer",spSub:"The maths adventure where your child is the hero.",spL1:"6 lands full of dinos, volcanoes and puzzles",spL2:"Adding and subtracting up to 20, for first graders",spL3:"Personalised with your child's name and photo",spCta:"Order · from CHF 9",spMore:"Learn more",spSend:"Reserve",hint:"Tap a pot to water it.",wUnit:"of 10 cans today",wTx:"Water the games you are most excited about. The more water a game gets, the sooner I keep building it.",wEmpty:"Your watering can is empty for today. Fresh water tomorrow!"}};
+const G=[
+{id:"cave",cta:{de:"Auf Playgama spielen",en:"Play on Playgama"},n:"Cave Dash",logo:"img/cave-logo.webp",cover:"shots/cave-card.webp",hcover:"shots/cave-cover.webp",s:3,shot:"cave",ns:4,vid:"video/cave.mp4",hue:"#f5c542",tags:["Browser","Handy & PC","EN/DE","Weltrangliste"],link:"https://playgama.ai/play/tngawwxiglcyfm",
+ de:["Drei Schienen, eine verlassene Mine und kein Zurück: Felsen, Tropfsteine und Stützbalken rasen auf dich zu, und das Tempo zieht immer weiter an. Wie weit kommst du? Miss dich in der weltweiten Bestenliste.",["Weltweite Bestenliste: Wer läuft am weitesten?","10 handgemalte Zonen, vom Holzstollen über Kristallhöhlen bis zum Lavaschacht","65 Figuren zum Freischalten","Schilde retten dich einmal, knappe Manöver geben Bonuspunkte"]],
+ en:["Three rails, an abandoned mine and no way back: dodge rocks, stalactites and pillars while the pace keeps climbing. How far can you go? Take on the world on the global leaderboard.",["Global leaderboard: who runs the farthest?","10 hand-painted zones, from timber tunnels and crystal caves to lava shafts","65 characters to unlock","Shields save you once, close calls earn bonus points"]]},
+{id:"wort",n:"Wortkette",shot:"wort",ns:5,cover:"shots/wort-card2.webp",logo:"img/wort-logo.webp",hbg:"#231a4e",s:2,hue:"#ff7a3d",tags:["Android","DE","Beta"],store:1,
+ de:["Jedes neue Wort beginnt mit dem Ende des letzten: Aus Baumhaus wird Hausschuh, aus Hausschuh wird Schuhwerk. Wie lang wird deine Kette? Allein gegen die Uhr oder live im Duell. Dazu Stiller Konsens: Wie gut kennt ihr euch wirklich?",["1,9 Millionen Wörter im Wörterbuch","Allein gegen die Uhr oder live 1 gegen 1","Stiller Konsens: errate, was dein Gegenüber antwortet","23 Erfolge und Bestenlisten"]],
+ en:["Every new word starts with the end of the last one: Baumhaus becomes Hausschuh, Hausschuh becomes Schuhwerk. How long can your chain get? Solo against the clock or in a live duel. Plus Silent Consensus: how well do you really know each other? (German only)",["1.9 million words in the dictionary","Solo against the clock or live 1-on-1","Silent Consensus: guess what the other person answers","23 achievements and leaderboards"]]},
+{id:"fade",n:"Fade.io",shot:"fade",ns:6,wide:1,cover:"shots/fade-card.webp",hcover:"shots/fade-head.webp",vid:"video/fade.mp4",hbg:"#0b1118",s:1,hue:"#ffd23f",tags:["Android","EN/DE"],store:1,
+ de:["Fressen, wachsen, verschwinden. In einer Neon-Arena frisst du Punkte und kleinere Blobs, wirst für ein paar Sekunden unsichtbar und klaust grösseren Gegnern Masse. Wie lange hältst du dich in den Top 3?",["Fade: für ein paar Sekunden unsichtbar werden","Masse klauen statt nur fressen, dazu Boost für Flucht und Angriff","16 Blob-Welten von Tieren bis Piraten: wähle dein Design","Live-Rangliste und persönliche Rekorde: Masse, gefressene Blobs, Überlebenszeit"]],
+ en:["Eat, grow, fade. In a neon arena you eat dots and smaller blobs, turn invisible for a few seconds and steal mass from bigger rivals. How long can you stay in the top 3?",["Fade: turn invisible for a few seconds","Steal mass instead of just eating, plus boost to escape or attack","16 blob worlds from animals to pirates: pick your design","Live ranking and personal records: mass, blobs eaten, survival time"]]},
+{id:"dec",cta:{de:"Decider öffnen",en:"Open Decider"},note:{de:"Erster Start kann bis zu einer Minute dauern.",en:"First start can take up to a minute."},n:"Decider",shot:"dec",ns:5,cover:"shots/dec-card3.webp",hbg:"#1e1b4b",s:2,hue:"#4fc3ff",tags:["Browser","EN/DE"],link:"https://decider-jo18.onrender.com",
+ de:["Wer räumt die Spülmaschine aus? Wer darf vorne sitzen? Lass das Spiel entscheiden: Schere-Stein-Papier, Würfeln, Hölzchen ziehen, Glücksrad und mehr. Jeder spielt am eigenen Handy, verbunden per Raumcode.", ["6 Spiele zum Entscheiden", "Mitspielen auch ohne Handy", "Einsatz frei wählbar: Wer verliert, übernimmt die Aufgabe"]],
+ en:["Who empties the dishwasher? Who gets the front seat? Let the game decide: rock paper scissors, dice, drawing straws, wheel of fortune and more. Everyone plays on their own phone, joined by a room code.", ["6 games to decide", "Players without a phone can join", "Choose any stake: whoever loses takes the task"]]},
+{id:"pent",get n(){return lang==="en"?"Pentathlon Challenge":"Fünfkampf Challenge"},shot:"pent",ns:7,demo:"demo/pentathlon.html",get sh(){return lang==="en"?"Pentathlon":"Fünfkampf"},s:2,hue:"#ff4f6d",tags:["Browser","EN/DE"],
+ de:["Auf die Plätze, fertig, tipp! Gestalte deinen eigenen Athleten und kämpf dich durch 15 Disziplinen, vom Weitsprung über das Kugelstossen bis zum 3000-m-Hindernislauf. Perfektes Timing bringt Punkte, Gold schaltet den nächsten Fünfkampf frei.", ["Eigener Athlet: Werte, Aussehen und Dress", "15 Disziplinen in 3 Fünfkämpfen", "Timing-Balken: Triffst du die grüne Zone?", "Sterne, Punkte und neue Rekorde"]],
+ en:["On your marks, get set, tap! Create your own athlete and fight your way through 15 events, from long jump and shot put to the 3000 m steeplechase. Perfect timing earns points, gold unlocks the next pentathlon.", ["Your own athlete: stats, looks and kit", "15 events in 3 pentathlons", "Timing bar: can you hit the green zone?", "Stars, points and new records"]]},
+{id:"brain",btop:1,get n(){return lang==="en"?"BrainBox Racing":"Boxenstopp"},shot:"box",ns:8,demo:"demo/boxenstopp.html",get sh(){return lang==="en"?"BrainBox":"Boxenstopp"},s:1,hue:"#ff8c1a",tags:["Browser","EN/DE"],
+ de:["Erst knobeln, dann Vollgas! In der Box löst du ein Zahlenrätsel: Je schneller, desto besser dein Start. Dann jagst du mit sieben Gegnern über Alpenpass, Wüsten-Canyon und Nacht-City, fährst über Boost-Felder und zündest Nitro. Holst du den WM-Titel?", ["Zahlenrätsel entscheiden über deinen Start", "3 Strecken, 8 Fahrer, WM-Wertung", "Tages-Challenge: jeden Tag dieselben Strecken für alle", "Garage: Autos und Lackierungen freispielen"]],
+ en:["Puzzle first, then full throttle! In the pit you solve a number puzzle: the faster you are, the better your start. Then you race seven rivals over Alpine Pass, Desert Canyon and Night City, hit boost pads and fire up your nitro. Can you win the championship?", ["Number puzzles decide your start", "3 tracks, 8 drivers, championship standings", "Daily challenge: the same tracks for everyone each day", "Garage: unlock cars and paint jobs"]]},
+{id:"man",cq:{de:"Welche Sportart wünschst du dir? Was soll das Spiel können?",en:"Which sport would you like? What should the game do?"},n:"Sport-Manager",sh:"Manager",cover:"shots/man-card.webp",hbg:"#09140f",s:0,hue:"#a7e05a",tags:["Idee"],
+ de:["Hier keimt ein Manager-Spiel: Stell dein eigenes Team zusammen, entdecke Talente und führe es Saison für Saison an die Spitze. Welche Sportart es wird, ist noch offen. Giess die Pflanze, wenn du gespannt bist.",["Eigenes Team aufbauen und führen","Talente entdecken und gezielt trainieren","Saison für Saison aufsteigen"]],
+ en:["A manager game is sprouting here: build your own team, discover talent and lead it to the top, season after season. Which sport it will be is still open. Water the plant if you're curious.",["Build and lead your own team","Discover talent and train it your way","Climb season after season"]]}];
+window._T=T;
+const doc=document;let lang="de",filt=-1,W={};
+try{lang=localStorage.getItem("gh-lang")||(navigator.language||"de").slice(0,2)}catch(e){}
+if(lang!=="en")lang="de";
+try{W=JSON.parse(localStorage.getItem("gh-water")||"{}")}catch(e){}
+(function(){const o=doc.getElementById("ord");if(!o)return;const agb=doc.getElementById("oagb"),fw=doc.getElementById("ofotow"),fo=doc.getElementById("ofoto"),b=doc.getElementById("obtn"),h=doc.getElementById("ohint");
+ const pk=()=>(o.querySelector("input[name=opk]:checked")||{}).value||"std",ok=()=>agb.checked&&(pk()==="std"||fo.checked);
+ const upd=()=>{fw.hidden=pk()==="std";b.setAttribute("aria-disabled",ok()?"false":"true");if(ok())h.hidden=true};
+ /* ?upgrade=GG-2026-xxx aus der Standard-Version: Upgrade vorauswählen, Lizenz-Nr. übernehmen */
+ let lic="";try{const u=(new URLSearchParams(location.search).get("upgrade")||"").trim();if(/^GG-[A-Za-z0-9-]{3,30}$/.test(u)){lic=u.toUpperCase();o.querySelector("input[value=upg]").checked=true;setTimeout(()=>{const n=doc.createElement("p");n.className="olic";n.innerHTML=`🔑 <span>${t("oLic")}</span> <b>${lic}</b>`;o.prepend(n);window.ghT&&ghT("upgrade_link","dino");setTimeout(()=>window._goTo&&window._goTo("ord"),700)},0)}}catch(e){}
+ o.addEventListener("change",upd);upd();
+ b.addEventListener("click",ev=>{if(!ok()){ev.preventDefault();ev.stopPropagation();h.hidden=false;(agb.checked?fo:agb).focus();return}
+  const en=document.documentElement.lang==="en",d=new Date().toLocaleDateString("de-CH"),P={std:["Standard","CHF 9"],all:["All-in","CHF 39"],upg:["Upgrade Standard → All-in","CHF 30"]}[pk()];
+  const body=en?`Hello Steff\n\nI would like to order the Dino Number Computer.\n\nPackage: ${P[0]} (${P[1]})${lic?`\nStandard licence no.: ${lic}`:""}\nFirst name, last name:\nAddress:\nPayment (TWINT or QR bill):\nChild's first name:\n${pk()==="std"?"":"I will send the photos and voice message separately once you confirm the order.\n"}\nTerms of sale accepted on ${d}.${pk()==="std"?"":" Photo consent given."}\n\nThanks and regards`
+   :`Hallo Steff\n\nIch möchte den Dino Zahlencomputer bestellen.\n\nPaket: ${P[0]} (${P[1]})${lic?`\nLizenz-Nr. Standard: ${lic}`:""}\nVorname, Name:\nAdresse:\nZahlung (TWINT oder QR-Rechnung):\nVorname des Kindes:\n${pk()==="std"?"":"Fotos und Sprachnachricht schicke ich separat, sobald du die Bestellung bestätigst.\n"}\nKaufbedingungen am ${d} akzeptiert.${pk()==="std"?"":" Foto-Einwilligung erteilt."}\n\nDanke und Gruss`;
+  b.href="mailto:info@greenhouse-games.com?subject="+encodeURIComponent((en?"Order":"Bestellung")+" Dino Zahlencomputer · "+P[0]+(lic?" · "+lic:""))+"&body="+encodeURIComponent(body)},true);
+})();
+const DE={};doc.querySelectorAll("[data-t]").forEach(e=>{DE[e.dataset.t]=DE[e.dataset.t]||e.textContent});
+S.de=DE;
+/* Referenz Eseli: Bilanz seit dem Start.
+   >>> Für ein Update nur diese Zahlen anpassen (tage = Tage seit dem Start bis "stand") <<< */
+const SEASON={start:"11.11.2026",tage:27,stand:"7.12.2026",runden:901,geraete:101,proGeraet:"8.5",stunden:"20+ h",namen:41,rekord:562,top5:8,rekordRunden:180,handy:87,spitze:"19–20",sack:92,geoeffnet:297};
+doc.querySelectorAll("[data-s]").forEach(e=>{const v=SEASON[e.dataset.s];if(v!=null)e.textContent=e.dataset.s==="sack"?v+" %":v});
+const S_=SEASON;
+const REF={de:{k:"Referenz · St. Niklausgesellschaft Uffikon",h:"Eseli hilft dem Samichlaus",lead:`Ein Browser-Spiel für einen Dorfverein mit eigenen Figuren, eigener Kulisse und einer Bestenliste fürs ganze Dorf. Die Bilanz der ersten ${S_.tage} Tage.`,
+ per:`Seit dem Start am ${S_.start} · ${S_.tage} Tage · Stand ${S_.stand}`,
+ big:[[S_.runden,"gespielte Runden"],[S_.geraete,"Geräte im Dorf mit rund 750 Einwohnern"],[S_.proGeraet,"Runden pro Gerät im Schnitt"],[S_.stunden,"Spielzeit im Dorf"],[S_.namen,"Namen in der Bestenliste"],[S_.rekord,"Punkte Rekord"]],
+ t1:"Auftrag, Umsetzung, Ergebnis",three:[["Der Auftrag","Die St. Niklausgesellschaft wollte auf ihrer neuen Website etwas, das Kinder und Familien vor dem Samichlauseinzug wirklich nutzen."],["Die Umsetzung","Samichlaus, Schmutzli, Eseli und die Dorfkulisse mit Kirche sind den echten Figuren und Uffikon nachgebildet. Das Eseli fängt Nüsse, Mandarinen, Lebkuchen und Sterne und weicht Steinen und Tannzapfen aus."],["Das Ergebnis",`Das Spiel ist die beliebteste Aktion der ganzen Vereinswebsite: ${S_.geoeffnet}-mal geöffnet, weit vor allem anderen.`]],
+ t2:"Gespielt wird am Handy, am Abend, mit der Familie",split:[`${S_.handy} % Handy`,`${100-S_.handy} % PC`],
+ hl:[["🕖",`Spitze zwischen ${S_.spitze} Uhr, zur Familienzeit`],["🧒",`${S_.sack} % schaffen den leeren Sack: machbar für Kinder, Ehrgeiz bei den Punkten`],["🏁",`Die Top 5 der Bestenliste liegen nur ${S_.top5} Punkte auseinander`],["🔥",`Die Rekordhalterin spielte ${S_.rekordRunden} Runden`]],
+ t3:"Was im Spiel steckt",feat:["Bestenliste fürs Dorf","Schutz gegen Schummeln auf dem Server","Nachricht an den Samichlaus am Spielende","Eigene anonyme Spielstatistik","Läuft auf Handy und PC","Live seit 11.11.2026"],
+ cta:"Möchtest du so etwas für deinen Verein, deine Schule oder deinen Anlass? Ein Spiel, eine Website oder beides.",b1:"Eseli-Spiel spielen ↗",b2:"Anfragen",src:`Zahlen aus der eigenen anonymen Spielstatistik, Stand ${S_.stand}.`},
+en:{k:"Case study · St. Nicholas Society Uffikon",h:"Donkey helps Santa Claus",lead:`A browser game for a village club, with its own characters, its own scenery and a leaderboard for the whole village. The results of the first ${S_.tage} days.`,
+ per:`Since launch on ${S_.start} · ${S_.tage} days · as of ${S_.stand}`,
+ big:[[S_.runden,"rounds played"],[S_.geraete,"devices in a village of about 750 people"],[S_.proGeraet,"rounds per device on average"],[S_.stunden,"of play time in the village"],[S_.namen,"names on the leaderboard"],[S_.rekord,"points record"]],
+ t1:"Brief, build, result",three:[["The brief","The St. Nicholas Society wanted something on its new website that children and families would really use before St. Nicholas arrives."],["The build","St. Nicholas, Schmutzli, the donkey and the village scenery with its church are modelled on the real characters and on Uffikon. The donkey catches nuts, tangerines, gingerbread and stars and dodges stones and pine cones."],["The result",`The game is the most popular feature of the whole club website: opened ${S_.geoeffnet} times, far ahead of everything else.`]],
+ t2:"Played on phones, in the evening, with the family",split:[`${S_.handy} % phone`,`${100-S_.handy} % PC`],
+ hl:[["🕖",`Peak between ${S_.spitze} h, family time`],["🧒",`${S_.sack} % empty the sack: doable for kids, ambition in the score`],["🏁",`The top 5 on the leaderboard are only ${S_.top5} points apart`],["🔥",`The record holder played ${S_.rekordRunden} rounds`]],
+ t3:"What's inside",feat:["Leaderboard for the village","Server-side anti-cheat","Message to St. Nicholas at the end","Its own anonymous game statistics","Runs on phone and PC","Live since 11 Nov 2026"],
+ cta:"Would you like something like this for your club, school or event? A game, a website or both.",b1:"Play the donkey game ↗",b2:"Get in touch",src:`Figures from the game's own anonymous statistics, as of ${S_.stand}.`}};
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const openRef=()=>{const r=REF[lang]||REF.de;
+ doc.getElementById("rd").innerHTML=`<button class="x" id="rdx" aria-label="${lang==="en"?"Close":"Schliessen"}">✕</button><div class="rd-hd"><small>${esc(r.k)}</small><h2 id="refh">${esc(r.h)}</h2><p>${esc(r.lead)}</p></div>
+ <div class="rd-bd"><div><p class="rd-src" style="margin-bottom:10px">${esc(r.per)}</p><div class="rd-big">${r.big.map(([n,l])=>`<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("")}</div></div>
+ <div><h3>${esc(r.t1)}</h3><div class="rd-3">${r.three.map(([a,b])=>`<div><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join("")}</div></div>
+ <div><h3>${esc(r.t2)}</h3><div class="rd-split" role="img" aria-label="${esc(r.split.join(", "))}"><span class="a" style="width:${S_.handy}%">${esc(r.split[0])}</span><span class="b">${esc(r.split[1])}</span></div>
+ <ul class="rd-hl" style="margin-top:12px">${r.hl.map(([i,t])=>`<li><i aria-hidden="true">${i}</i><span>${esc(t)}</span></li>`).join("")}</ul></div>
+ <div><h3>${esc(r.t3)}</h3><div class="rd-feat">${r.feat.map(f=>`<span>${esc(f)}</span>`).join("")}</div></div>
+ <div class="rd-cta"><p>${esc(r.cta)}</p><div class="acts"><a class="btn pri" href="https://www.sng-uffikon.ch/spiel.html" target="_blank" rel="noopener">${esc(r.b1)}</a><a class="btn" href="mailto:info@greenhouse-games.com?subject=Anfrage%20Website%20oder%20Spiel">${esc(r.b2)}</a></div></div>
+ <p class="rd-src">${esc(r.src)}</p></div>`;
+ const d=doc.getElementById("refd");window.ghOpen(d);doc.getElementById("rdx").onclick=()=>d.close();window.ghT&&ghT("referenz","eseli")};
+doc.getElementById("refbtn").addEventListener("click",openRef);
+doc.querySelectorAll(".refk .rk>div").forEach(k=>{k.setAttribute("role","button");k.tabIndex=0;k.addEventListener("click",openRef);k.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openRef()}})});
+doc.getElementById("refd").addEventListener("click",e=>{if(e.target.id==="refd")e.target.close()});
+/* Giessen: lokal gezählt; mit Datenbank zeigt jeder Topf die Kannen aller Besucher */
+let GW=null,GM=null,GP=null;const wn=id=>GW?(GW[id]||0):(W[id]||0);
+/* Monats-Saison: Schild zeigt Kannen dieses Monats; Sieger des Vormonats bekommt einen Pokal */
+const mkey=(o=0)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+o);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
+let WM={k:mkey(),c:{},p:{}};try{const v=JSON.parse(localStorage.getItem("gh-water-m")||"null");if(v){if(v.k===mkey())WM=v;else if(v.k===mkey(-1))WM={k:mkey(),c:{},p:v.c||{}}}}catch(e){}
+const wm=id=>GM?(GM[id]||0):(WM.c[id]||0);
+const champs=()=>{if(mkey(-1)<"2027-01")return[];/* Erste Saison: Januar 2027, Testmonat Dezember zählt nicht */const src=GP||WM.p||{},cand=G.filter(g=>g.s<3&&(src[g.id]||0)>0);if(!cand.length)return[];const mx=Math.max(...cand.map(g=>src[g.id]));return cand.filter(g=>src[g.id]===mx).map(g=>g.id)};
+const isNew=g=>g.neu&&(Date.now()-new Date(g.neu+"T00:00:00").getTime())<14*864e5;
+const monN=(o=0)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+o);return d.toLocaleDateString(lang==="en"?"en-GB":"de-CH",{month:"long"})};
+const sc=id=>(1+Math.min(GW?Math.round(Math.sqrt(wn(id))):wn(id),15)*.025).toFixed(3);
+const PW=[74,70,98,104];
+const wcl=g=>{if(g.s===3)return`<span class="wc">🌸</span>`;const ch=champs().includes(g.id)?`<span class="cup" title="${t("champT").replace("{m}",monN(-1))}">🏆</span>`:"",nw=isNew(g)?`<span class="nw">${t("newB")}</span>`:"";return`${nw}${ch}<span class="wc" data-wc="${g.id}"${wm(g.id)?"":" hidden"}>💧${wm(g.id)}</span>`};
+const mini=s=>`<img src="img/plant-${s}b.webp" alt="">`;
+const ART={
+cave:`<rect width="320" height="180" fill="#0d0a14"/><path d="M0 0h320v40c-30 20-60-6-90 12s-60-4-90 10-80-8-140 6z" fill="#231a33"/><path d="M0 180h320v-36c-40-10-70 8-110-4s-80 10-120 0-60 6-90 0z" fill="#2c2140"/><circle cx="120" cy="112" r="22" fill="#f5c542"/><circle cx="113" cy="106" r="3" fill="#1a1205"/><circle cx="127" cy="106" r="3" fill="#1a1205"/><path d="M110 116q10 10 20 0" stroke="#1a1205" stroke-width="3" fill="none"/><path d="M220 150l14-36 14 36z" fill="#8b5cf6"/><circle cx="270" cy="80" r="9" fill="none" stroke="#16c9a6" stroke-width="3"/>`,
+wort:`<rect width="320" height="180" fill="#160d14"/>${["H","A","U","S","T","Ü","R"].map((c,i)=>`<g transform="translate(${30+i*38} ${66+Math.sin(i)*14})"><rect width="32" height="38" rx="7" fill="${i<4?"#ff7a3d":"#ffb03d"}"/><text x="16" y="27" font-size="22" font-weight="800" text-anchor="middle" fill="#1a0b06" font-family="Outfit,sans-serif">${c}</text></g>`).join('')}`,
+fade:`<rect width="320" height="180" fill="#07070f"/><circle cx="150" cy="90" r="40" fill="#0e0e1c" stroke="#ffd23f" stroke-width="5"/>${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${196+i*9}" cy="${90+Math.sin(i*1.7)*16}" r="${4-i*.4}" fill="#ffd23f" opacity="${1-i*.11}"/>`).join('')}<circle cx="60" cy="50" r="16" fill="none" stroke="#ff4fa3" stroke-width="3"/><circle cx="270" cy="140" r="24" fill="none" stroke="#ff4fa3" stroke-width="3"/>`,
+dec:`<rect width="320" height="180" fill="#07121c"/><g transform="rotate(-12 120 90)"><rect x="80" y="50" width="80" height="80" rx="16" fill="#4fc3ff"/>${[[100,70],[140,110],[120,90]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#06121c"/>`).join('')}</g><g transform="rotate(14 210 95)"><rect x="175" y="60" width="70" height="70" rx="14" fill="#eaf6ff"/>${[[192,77],[228,77],[192,113],[228,113]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#06121c"/>`).join('')}</g>`,
+pent:`<rect width="320" height="180" fill="#1a0a0e"/>${[0,1,2,3].map(i=>`<path d="M-20 ${170-i*22}Q160 ${80-i*22} 340 ${170-i*22}" stroke="#ff4f6d" stroke-width="16" fill="none" opacity="${.9-i*.18}"/><path d="M-20 ${170-i*22}Q160 ${80-i*22} 340 ${170-i*22}" stroke="#fff" stroke-width="1.5" fill="none" opacity=".5"/>`).join('')}<path d="M210 70v-26h30v26M210 52h30" stroke="#fff" stroke-width="4" fill="none"/>`,
+brain:`<rect width="320" height="180" fill="#120c05"/>${[0,1,2,3].map(r=>[0,1,2,3].map(c=>`<rect x="${30+c*30}" y="${30+r*30}" width="24" height="24" rx="5" fill="${(r+c)%3?"#2a1d0c":"#ff8c1a"}"/>`).join('')).join('')}<path d="M180 120q10-24 40-26h34q20 4 26 26z" fill="#ff8c1a"/><rect x="176" y="118" width="108" height="14" rx="6" fill="#ff8c1a"/><circle cx="200" cy="134" r="12" fill="#1a1205"/><circle cx="262" cy="134" r="12" fill="#1a1205"/><text x="228" y="114" font-size="16" font-weight="800" text-anchor="middle" fill="#120c05" font-family="Outfit,sans-serif">1</text>`,
+man:`<rect width="320" height="180" fill="#0a120a"/><rect x="110" y="30" width="100" height="120" rx="10" fill="#d9c79a"/><rect x="110" y="30" width="100" height="34" rx="10" fill="#a7e05a"/><text x="160" y="54" font-size="15" font-weight="800" text-anchor="middle" fill="#0a120a" font-family="Outfit,sans-serif">SEEDS</text>${[0,1,2].map(i=>`<ellipse cx="${138+i*22}" cy="${104+(i%2)*12}" rx="6" ry="9" fill="#8a6a3a"/>`).join('')}`};
+const art=(id,pv)=>{const g=G.find(x=>x.id===id);if(g.cover&&!pv)return `<img class="shot" src="${g.cover}" alt="${g.n}">${g.vid?`<video class="shot hv" src="${g.vid}" muted loop playsinline preload="none" aria-hidden="true"></video>`:""}`;if(g.vid&&!pv)return `<video class="shot" src="${g.vid}" poster="shots/${g.shot}-card.webp" autoplay muted loop playsinline preload="metadata" aria-label="${g.n} Gameplay"></video>`;if(g.shot)return pv?`<img class="shot" data-shot="${g.shot}" data-n="${g.ns}" data-k="0" src="shots/${g.shot}-0.webp" alt="${g.n} Screenshot">`:`<img class="shot" src="shots/${g.shot}-card.webp" alt="${g.n}" loading="lazy">`;return `<svg viewBox="${pv?"70 0 180 180":"0 0 320 180"}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[id]}</svg>`};
+const t=k=>T[lang][k];
+const actions=g=>{let a='';
+ if(g.demo)a+=`<button class="pri" data-play="${g.id}">${t(g.s<2?"proto":"play")}</button>`;
+ else if(g.link)a+=`<a class="btn pri" href="${g.link}" target="_blank" rel="noopener"><span class="cl">${g.cta?g.cta[lang]:t("play")}</span><span class="cs">${t("play")}</span> ↗</a>`;
+ else if(g.store)a+=`<span class="btn soonb" aria-disabled="true">⏳ <span class="cl">${t("soon")}</span><span class="cs">${lang==="en"?"Soon":"Bald"}</span></span>`;
+ else a+=`<a class="btn pri" href="#contact">${t("notify")}</a>`;
+ a+=`<button data-d="${g.id}">${t("details")}</button>`;
+ if(g.s<3)a+=`<button class="water" data-w="${g.id}" aria-label="${t("water")} ${g.n}" title="${t("water")}"><span class="wl">${t("water")} </span><i class="wi" aria-hidden="true">💧</i><b>${wm(g.id)}</b></button>`;
+ return a};
+const render=()=>{
+ doc.documentElement.lang=lang;
+ doc.querySelectorAll("[data-t]").forEach(e=>{const v=S[lang][e.dataset.t];if(v)e.textContent=v});
+ doc.getElementById("l-de").setAttribute("aria-pressed",lang==="de");doc.getElementById("l-en").setAttribute("aria-pressed",lang==="en");
+ doc.getElementById("bench").innerHTML=G.map((g,i)=>`<button class="pot${g.s===3?" bloom":""}" data-go="${g.id}" style="--i:${i}" aria-label="${g.n}: ${g.s===3?t("stage")[3]:t("water")}"><span class="pw"><img class="pl in" id="pl-${g.id}" src="img/plant-${g.s}c.webp" alt="" style="width:${PW[g.s]}%;--b:${[84,85,85,85][g.s]}%;--s:${sc(g.id)};animation-delay:${.15*i}s"><img class="pt" src="img/pot.webp" alt=""></span><span class="tag"><span class="lg">${g.n}</span><span class="sh">${g.sh||g.n}</span>${wcl(g)}</span>${g.s<3?`<span class="pwc" data-wc="${g.id}"${wm(g.id)?"":" hidden"}>💧${wm(g.id)}</span>`:""}</button>`).join('')+Array.from({length:14},(_,i)=>`<span class="fly" style="left:${(i*37)%92+4}%;top:${(i*23)%55+8}%;animation-delay:${-i*1.3}s;animation-duration:${7+i%5}s"></span>`).join('');
+ const PL=[...G.filter(g=>g.link||g.demo).map(g=>({id:g.id,n:g.n,s:g.s,u:g.link,w:g.link?(g.link.includes("playgama")?"Playgama":t("plWeb")):t("plDemo")})),{id:"dino",n:lang==="en"?"Dino Number Computer":"Dino Zahlencomputer",s:2,w:t("plDino")},{id:"eseli",n:lang==="en"?"Donkey helps Santa Claus":"Eseli hilft dem Samichlaus",s:3,u:"https://www.sng-uffikon.ch/spiel.html",w:"sng-uffikon.ch"}];
+ doc.getElementById("facts").innerHTML=[0,1,2,3].map(s=>{const c=G.filter(g=>g.s===s).length;return`<button class="st${c?"":" zero"}" data-f="${s}" data-go="1"><img src="img/plant-${s}b.webp" alt=""><b>${c||t("soonS")}</b><span>${t("stage")[s]}</span></button>`}).join('');
+ doc.getElementById("pls").innerHTML=`▶ <b>${PL.length}</b> ${t("facts")[1]} <i>▼</i>`;
+ doc.getElementById("scpl").innerHTML=`▶ <b>${PL.length}</b> ${lang==="en"?"playable":"spielbar"}`;window._sayRefresh&&window._sayRefresh();
+ doc.getElementById("plm").innerHTML=PL.map(x=>{const inner=`<img src="img/plant-${x.s}b.webp" alt=""><span>${x.n}<small>${x.w}</small></span><em>${x.u?"↗":"▶"}</em>`;return x.u?`<a href="${x.u}" target="_blank" rel="noopener">${inner}</a>`:`<button data-play="${x.id}">${inner}</button>`}).join('');
+ doc.getElementById("chips").innerHTML=[-1,9,3,2,1,0].map(s=>`<button data-f="${s}" aria-pressed="${filt===s}">${s<0?t("all"):s===9?"▶ "+t("pl"):t("stage")[s]}</button>`).join('');
+ setTimeout(()=>window._rates&&window._rates(),0);
+ doc.getElementById("grid").innerHTML=G.filter(g=>filt<0||(filt===9?(g.link||g.demo):g.s===filt)).map(g=>`<article class="card${g.cover?" hascover":""}${g.btop?" btop":""}" id="g-${g.id}"><div class="art">${art(g.id)}${g.logo&&!g.cover?`<img class="glogo" src="${g.logo}" alt="">`:""}<span class="badge">${mini(g.s)}${t("stage")[g.s]}</span></div><div class="body"><h3>${g.n} <span class="rate" data-rate="${g.id}"></span></h3><p>${g[lang][0]}</p><div class="tags">${g.tags.map(x=>`<span>${x}</span>`).join('')}</div>${g.note?`<p class="note" style="margin-top:0">${g.note[lang]}</p>`:""}<div class="acts">${actions(g)}</div></div></article>`).join('')};
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+let WD={d:today(),n:0};try{const v=JSON.parse(localStorage.getItem("gh-wday")||"null");if(v&&v.d===today())WD=v}catch(e){}
+const wleft=()=>{if(WD.d!==today())WD={d:today(),n:0};return Math.max(0,10-WD.n)};
+const wshow=()=>{const el=doc.getElementById("wleft");if(el)el.textContent=wleft();const dr=doc.getElementById("wdr");if(dr)dr.innerHTML=Array.from({length:10},(_,i)=>`<i${i<wleft()?"":` class="e"`}></i>`).join("");const wt=doc.getElementById("wtip");if(wt){let seen=0;try{seen=localStorage.getItem("gh-wtip")}catch(x){}wt.hidden=!!seen||wleft()<10;const tt=doc.getElementById("wtipt");if(tt)tt.innerHTML=`<b>${wleft()}</b> ${t("wTip")}`}};
+const water=(id,host,x,y)=>{if(!wleft())return;window.ghT&&ghT("water",id);WD.n++;try{localStorage.setItem("gh-wday",JSON.stringify(WD))}catch(e){}wshow();W[id]=(W[id]||0)+1;if(GW)GW[id]=(GW[id]||0)+1;if(WM.k!==mkey())WM={k:mkey(),c:{},p:WM.k===mkey(-1)?WM.c:{}};WM.c[id]=(WM.c[id]||0)+1;if(GM)GM[id]=(GM[id]||0)+1;try{localStorage.setItem("gh-water",JSON.stringify(W));localStorage.setItem("gh-water-m",JSON.stringify(WM))}catch(e){}
+ doc.querySelectorAll(`[data-w="${id}"] b`).forEach(e=>e.textContent=wm(id));doc.querySelectorAll(`[data-wc="${id}"]`).forEach(e=>{e.textContent="💧"+wm(id);e.hidden=false});try{localStorage.setItem("gh-wtip","1")}catch(x){}const wt=doc.getElementById("wtip");if(wt)wt.hidden=true;
+ const pl=doc.getElementById("pl-"+id);if(pl){pl.classList.remove("in");pl.style.setProperty("--s",sc(id))}
+ if(host){host.style.position=host.style.position||"relative";for(let i=0;i<4;i++){const d=doc.createElement("span");d.className="drop";d.style.left=(x-8+i*7)+"px";d.style.top=(y)+"px";d.style.animationDelay=(i*.1)+"s";host.appendChild(d);setTimeout(()=>d.remove(),1300)}}};
+window._fitT=()=>{const th=doc.getElementById("ths"),mb=doc.querySelector(".mbody");if(!th||!mb)return;
+ const dl=doc.getElementById("dlg"),avail=Math.max(160,(dl?dl.clientHeight:600)*0.42);
+ const wide=th.classList.contains("wide"),w=wide?Math.max(150,Math.min(300,Math.floor(avail*16/9))):Math.max(70,Math.min(130,Math.floor(avail/2)));th.querySelectorAll("button").forEach(b=>b.style.width=w+"px");
+ th.parentElement.classList.toggle("fit",th.scrollWidth<=th.clientWidth+2)};
+addEventListener("resize",()=>{if(doc.getElementById("dlg").open)window._fitT()});
+const open=id=>{window._curGame=id;window.ghT&&ghT("details",id);const g=G.find(x=>x.id===id),bgsrc=g.cover||(g.shot?`shots/${g.shot}-card.webp`:"");
+ const head=g.cover?`<img src="${g.hcover||g.cover}" alt="${g.n}">`:art(g.id);
+ const thumbs=g.shot?Array.from({length:g.ns},(_,k)=>`<button data-lb="shots/${g.shot}-${k}.webp" aria-label="Screenshot ${k+1}"><img src="shots/${g.shot}-${k}.webp" alt="" loading="lazy"></button>`).join(""):"";
+ doc.getElementById("md").innerHTML=`<button class="x" id="dx" aria-label="${lang==="en"?"Close":"Schliessen"}">✕</button><div class="mhead" id="mh"${g.hbg?` style="background:${g.hbg}"`:""}>${bgsrc&&!g.hbg?`<div class="bg" style="background-image:url(${bgsrc})"></div>`:""}${head}${g.vid?`<button class="gp" data-gp="${g.id}">▶ Gameplay</button>`:""}</div>
+ <div class="mbody"><span class="tags"><span>${t("stage")[g.s]}</span>${g.tags.map(x=>`<span>${x}</span>`).join('')}</span><h2 id="mdh">${g.n}</h2><p class="lead">${g[lang][0]}</p>
+ ${thumbs?`<div class="tw">${g.ns>2?`<button class="ar l" data-ts="-1" aria-label="zurück">‹</button><button class="ar r" data-ts="1" aria-label="weiter">›</button>`:""}<div class="thumbs${g.wide?" wide":""}" id="ths">${thumbs}</div></div>`:""}<div class="mcols"><div><h3>${t("feat")}</h3><ul>${g[lang][1].map(x=>`<li>${x}</li>`).join('')}</ul></div></div><section class="cmt" id="cmt"></section></div>
+ <div class="mfoot">${actions(g).replace(/<button data-d[^>]*>[^<]*<\/button>/,'')}<button class="shr" data-share="${g.id}" aria-label="${t("share")}"><svg class="shi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>${t("share")}</span></button></div>`;
+ const d=doc.getElementById("dlg");window.ghOpen(d);window._fitT();window._cmt&&window._cmt(g.id)};
+const LIMIT=180;
+const DM={cur:null,iv:null,data:{d:"",u:{}}};
+try{const v=JSON.parse(localStorage.getItem("gh-demo")||"null");if(v)DM.data=v}catch(e){}
+const dday=()=>{const t=today();if(DM.data.d!==t)DM.data={d:t,u:{}};return DM.data};
+const dsave=()=>{try{localStorage.setItem("gh-demo",JSON.stringify(DM.data))}catch(e){}};
+const dleft=id=>Math.max(0,LIMIT-(dday().u[id]||0));
+const fmtT=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const demoShowUp=()=>{window.ghT&&ghT("demo_timeup",DM.cur);doc.getElementById("pload").hidden=true;doc.getElementById("pf").src="about:blank";const tu=doc.getElementById("tu");
+ doc.getElementById("tuh").textContent=t("dUp");doc.getElementById("tup").textContent=t("dUpTx");
+ doc.getElementById("tun").textContent=t("dNotify");doc.getElementById("tuw").textContent=t("dWater");doc.getElementById("tuc").textContent=t("dClose");tu.hidden=false;doc.getElementById("dtm").hidden=true};
+const demoTick=()=>{const id=DM.cur;if(!id)return;if(!doc.hidden){dday().u[id]=(dday().u[id]||0)+1;dsave()}
+ const l=dleft(id),el=doc.getElementById("dtm");el.innerHTML=`${t("dLeft")} <b>${fmtT(l)}</b>`;el.classList.toggle("low",l<=30);if(!l){clearInterval(DM.iv);DM.iv=null;demoShowUp()}};
+window._G=G;
+const XG=[{id:"dino",n:"Dino Zahlencomputer",demo:"demo/dino-demo.html",s:3,nolimit:true}];
+const signup=(email,topic)=>{window.ghT&&ghT("signup",topic);const c=window.GH_SB;if(!(c&&c.url&&c.key))return false;return fetch(c.url+"/rest/v1/signups",{method:"POST",headers:{apikey:c.key,Authorization:"Bearer "+c.key,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({email:String(email).trim().slice(0,120),topic,lang})}).then(r=>r.ok?"ok":"err").catch(()=>"err")};
+const hideLoad=()=>{doc.getElementById("pload").hidden=true;clearInterval(DM.lw)};
+const watchLoad=()=>{clearInterval(DM.lw);const t0=Date.now();DM.lw=setInterval(()=>{let ready=false;try{const d=doc.getElementById("pf").contentDocument;ready=!!(d&&d.readyState!=="loading"&&d.body&&d.body.children.length&&d.location.href!=="about:blank")}catch(e){ready=Date.now()-t0>1500}if(ready||Date.now()-t0>10000)hideLoad()},200)};
+const demoStart=g=>{DM.cur=g.id;DM.t0=Date.now();window.ghT&&ghT("demo_start",g.id);doc.getElementById("pload").hidden=false;setTimeout(watchLoad,50);doc.getElementById("tuimg").src=`img/plant-${g.s}b.webp`;doc.getElementById("pdn").textContent=g.n;doc.getElementById("tuwm").textContent="";const pd=doc.getElementById("pd");doc.getElementById("tu").hidden=true;const el=doc.getElementById("dtm");el.hidden=false;
+ pd.showModal();if(g.nolimit){el.hidden=true;clearInterval(DM.iv);DM.iv=null;doc.getElementById("pf").src=g.demo;return}if(!dleft(g.id)){demoShowUp();return}
+ doc.getElementById("pf").src=g.demo;el.innerHTML=`${t("dLeft")} <b>${fmtT(dleft(g.id))}</b>`;clearInterval(DM.iv);DM.iv=setInterval(demoTick,1000)};
+const demoStop=()=>{clearInterval(DM.iv);DM.iv=null;doc.getElementById("pf").src="about:blank";doc.getElementById("tu").hidden=true};
+doc.getElementById("pf").addEventListener("load",()=>{const pf=doc.getElementById("pf");if(pf.src&&!pf.src.endsWith("about:blank"))doc.getElementById("pload").hidden=true});
+doc.getElementById("pd").addEventListener("pointerdown",()=>{if(!doc.getElementById("pload").hidden)hideLoad()},true);
+doc.getElementById("pd").addEventListener("close",()=>{if(DM.t0){window.ghT&&ghT("demo_end",DM.cur,(Date.now()-DM.t0)/1000);DM.t0=0}clearInterval(DM.iv);DM.iv=null;doc.getElementById("pf").src="about:blank"});
+doc.addEventListener("click",e=>{const pm=doc.getElementById("plm"),pb=doc.getElementById("pls");if(!e.target.closest(".plw")&&!pm.hidden){pm.hidden=true;pb.setAttribute("aria-expanded","false")}
+ const b=e.target.closest("button,a");if(!b)return;
+ if(b.id==="pls"){pm.hidden=!pm.hidden;pb.setAttribute("aria-expanded",String(!pm.hidden));return}
+ if(b.closest("#plm")){pm.hidden=true;pb.setAttribute("aria-expanded","false")}
+ if(b.id==="l-de"||b.id==="l-en"){lang=b.id.slice(2);try{localStorage.setItem("gh-lang",lang)}catch(x){}render();wshow();window._tick&&window._tick();return}
+ if(b.dataset.f!==undefined){filt=+b.dataset.f;render();if(b.dataset.go)doc.getElementById("games").scrollIntoView({behavior:"smooth"});return}
+ if(b.id==="rex"){const sn=doc.getElementById("scene"),r=sn.getBoundingClientRect(),br=b.getBoundingClientRect();b.classList.remove("roar");void b.offsetWidth;b.classList.add("roar");clearTimeout(window._rt);window._rt=setTimeout(()=>b.classList.remove("roar"),1500);
+  if(window._sayCustom){window._sayCustom(lang==="en"?"ROOAAAR! I'm Rexi. New: Dino Number Computer → take a look":"ROOAAAR! Ich bin Rexi. Neu: Dino Zahlencomputer → ansehen","spot");return}
+  return}
+ if(b.dataset.go){const id=b.dataset.go,g=G.find(x=>x.id===id),sn=doc.getElementById("scene"),r=sn.getBoundingClientRect(),br=b.getBoundingClientRect(),x=br.left-r.left+br.width/2,y=br.top-r.top;
+  if(g.s===3){doc.querySelectorAll(".bub").forEach(e=>e.remove());window.ghT&&ghT("bluete_klick",id);const bu=doc.createElement("div");bu.className="bub";const n=wn(id);
+   bu.innerHTML=`🌸 ${g.n} · ${t("bloomFull")}${n?`<br>${t("bloomRaised").replace("{n}",`<b>${n}</b>`)}`:""}${g.link?`<a href="${g.link}" target="_blank" rel="noopener">${t("play")} ↗</a>`:g.demo?`<a href="#" data-play="${id}">${t("play")} →</a>`:`<a href="#g-${id}" data-card="${id}">${t("details")} →</a>`}`;
+   bu.style.visibility="hidden";bu.style.top=Math.max(y-br.height*1.3,60)+"px";sn.appendChild(bu);const bw=bu.offsetWidth;bu.style.left=Math.min(Math.max(x,bw/2+8),r.width-bw/2-8)+"px";bu.style.visibility="";clearTimeout(window._bt);window._bt=setTimeout(()=>bu.remove(),5200);return}
+  if(!wleft()){doc.querySelectorAll(".bub").forEach(e=>e.remove());const be=doc.createElement("div");be.className="bub";be.textContent=t("wEmpty");be.style.visibility="hidden";sn.appendChild(be);const bw=be.offsetWidth;be.style.left=Math.min(Math.max(x,bw/2+8),r.width-bw/2-8)+"px";be.style.top=Math.max(y-br.height*.4,be.offsetHeight+8)+"px";be.style.visibility="";clearTimeout(window._bt);window._bt=setTimeout(()=>be.remove(),3500);return}
+  const cn=doc.createElement("img");cn.src="img/can2.webp";cn.className="wcan";cn.alt="";cn.style.left=(x/r.width*100+1)+"%";cn.style.top=Math.max(y/r.height*100-g.s*6-12,2)+"%";sn.appendChild(cn);setTimeout(()=>cn.remove(),1400);
+  setTimeout(()=>water(id,sn,x,y+br.height*.1),350);doc.querySelectorAll(".bub").forEach(e=>e.remove());
+  const bu=doc.createElement("div");bu.className="bub";bu.style.top=Math.max(y-br.height*(.3+g.s*.35),50)+"px";
+  bu.innerHTML=`${g.n} · ${t("stage")[g.s]}<br>${t("wMonth").replace("{n}",`<b>💧 ${wm(id)+1}</b>`).replace("{m}",monN())}${champs().includes(id)?`<br>🏆 ${t("champT").replace("{m}",monN(-1))}`:""}<a href="#g-${id}" data-card="${id}">${t("details")} →</a>`;clearTimeout(window._bs);window._bs=setTimeout(()=>{bu.style.visibility="hidden";sn.appendChild(bu);const bw=bu.offsetWidth;bu.style.left=Math.min(Math.max(x,bw/2+8),r.width-bw/2-8)+"px";bu.style.visibility=""},1150);clearTimeout(window._bt);window._bt=setTimeout(()=>bu.remove(),4600);return}
+ if(b.dataset.share!==undefined){share(b.dataset.share);return}
+ if(b.dataset.card){e.preventDefault();filt=-1;render();const c=doc.getElementById("g-"+b.dataset.card);c.scrollIntoView({block:"center"});c.animate&&c.animate([{borderColor:"#d6ff3d"},{borderColor:"rgba(110,232,90,.22)"}],{duration:1600});return}
+ if(b.dataset.d){open(b.dataset.d);return}
+ if(b.dataset.w){const host=b.closest(".card")||b.closest(".md"),r=host.getBoundingClientRect(),br=b.getBoundingClientRect();if(!wleft()){b.textContent=t("wEmpty");b.disabled=true;return}water(b.dataset.w,host,br.left-r.left+30,br.top-r.top-10);return}
+ if(b.dataset.play){const g=G.find(x=>x.id===b.dataset.play)||XG.find(x=>x.id===b.dataset.play),d=doc.getElementById("dlg");if(d.open)d.close();demoStart(g);return}
+ if(b.id==="tun"){demoStop();doc.getElementById("pd").close();const f=doc.getElementById("contact");f&&f.scrollIntoView({block:"center"});setTimeout(()=>doc.getElementById("em")?.focus(),500);return}
+ if(b.id==="tuw"){const id=DM.cur,m=doc.getElementById("tuwm");if(!wleft()){m.textContent=t("wEmpty");return}water(id,null,0,0);m.textContent=t("dWatered").replace("{n}",wn(id)).replace("{l}",wleft());return}
+ if(b.id==="tuc"){demoStop();doc.getElementById("pd").close();return}
+ if(b.id==="px"){demoStop();doc.getElementById("pd").close();return}
+ if(b.dataset.gp){const g=G.find(x=>x.id===b.dataset.gp),h=doc.getElementById("mh");h.querySelector("img,svg")?.remove();b.remove();const v=doc.createElement("video");Object.assign(v,{src:g.vid,muted:true,loop:true,autoplay:true,playsInline:true});h.prepend(v);v.play().catch(()=>{});return}
+ if(b.dataset.ts){const t=doc.getElementById("ths");t.scrollBy({left:+b.dataset.ts*t.clientWidth*.8,behavior:"smooth"});return}
+ if(b.dataset.lb){const list=[...doc.querySelectorAll("#ths [data-lb]")].map(x=>x.dataset.lb);let k=list.indexOf(b.dataset.lb);const l=doc.createElement("div");l.className="lb";
+  const show=()=>{l.innerHTML=`<img src="${list[k]}" alt="">${list.length>1?`<button class="nv l" aria-label="zurück">‹</button><button class="nv r" aria-label="weiter">›</button>`:""}<button class="lx" aria-label="${t("close")}">✕</button>`};
+  show();l.addEventListener("click",ev=>{ev.stopPropagation();const n=ev.target.closest(".nv");if(n){k=(k+(n.classList.contains("r")?1:-1)+list.length)%list.length;show();return}l.remove()});
+  let x0=null;l.addEventListener("touchstart",ev=>{x0=ev.touches[0].clientX},{passive:true});l.addEventListener("touchend",ev=>{if(x0===null)return;const dx=ev.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){k=(k+(dx<0?1:-1)+list.length)%list.length;show()}},{passive:true});
+  doc.getElementById("md").appendChild(l);return}
+ if(b.id==="dx"){doc.getElementById("dlg").close()}});
+doc.addEventListener("click",e=>{const im=e.target.closest("img.gal");if(!im)return;const k=(+im.dataset.k+1)%(+im.dataset.n);im.dataset.k=k;im.src=`shots/${im.dataset.shot}-${k}.webp`});
+doc.getElementById("dlg").addEventListener("click",e=>{if(e.target.id==="dlg")e.target.close()});
+doc.getElementById("sbtn").addEventListener("click",()=>{window._goTo&&window._goTo("ord")});
+doc.getElementById("nf").addEventListener("submit",async e=>{e.preventDefault();const th=doc.getElementById("thx"),bt=e.target.querySelector("button[type=submit]");bt.disabled=true;const r=await signup(doc.getElementById("em").value,"allgemein");bt.disabled=false;th.textContent=r==="ok"?t("thxLive"):r==="err"?t("sErr"):t("thx");th.classList.toggle("err",r==="err");th.hidden=false;if(r==="ok")doc.getElementById("em").value=""});
+/* Beworbenes Spiel: Übernahme des Gewächshauses mit Maskottchen.
+   Für ein anderes Spiel: takeover ändern oder auf null setzen (dann verschwinden Rexi und seine Sprechblase). */
+const SPOT={takeover:"dino",say:[
+ {de:"Psst … tipp auf einen Topf und giess ihn! 💧",en:"Psst … tap a pot and water it! 💧",act:"water"},
+ {de:"Willst du meine Vulkan-Insel testen? Gratis! 🦖",en:"Want to try my volcano island? It's free! 🦖",act:"demo:dino"},
+ {de:"{n} Spiele kannst du sofort spielen! ▶",en:"You can play {n} games right now! ▶",act:"menu"},
+ {de:"Ich rechne bis 20. Und du? 🧮",en:"I can count to 20. Can you? 🧮",act:"spot"},
+ {de:"Schaffst du in Cave Dash 1000 Meter? ⛏️",en:"Can you run 1000 metres in Cave Dash? ⛏️",act:"game:cave"},
+ {de:"Ganz rechts liegt ein Samen. Welcher Sport soll draus werden? 🌱",en:"There's a seed on the right. Which sport should it become? 🌱",act:"game:man"},
+ {de:"Bald im Play Store: Wortkette! 🔗",en:"Coming to the Play Store: Wortkette! 🔗",act:"game:wort"},
+ {de:"Soll ich dir Bescheid geben, wenn etwas blüht? 📬",en:"Shall I tell you when something blooms? 📬",act:"go:contact"}]};
+window._champSay=()=>{SPOT.say=SPOT.say.filter(m=>!m.auto);const add=[];const nm=id=>(G.find(g=>g.id===id)||{}).n||id;
+ const ch=champs();if(ch.length)add.push({auto:1,get de(){return T.de.champSay.replace("{m}",monN(-1)).replace("{g}",ch.map(nm).join(" & "))},get en(){return T.en.champSay.replace("{m}",monN(-1)).replace("{g}",ch.map(nm).join(" & "))},act:"game:"+ch[0]});
+ G.filter(isNew).forEach(g=>add.push({auto:1,de:T.de.newSay.replace("{g}",g.n),en:T.en.newSay.replace("{g}",g.n),act:"game:"+g.id}));
+ SPOT.say.splice(1,0,...add)};
+window._champSay();
+if(SPOT.takeover){doc.getElementById("scene").classList.add("takeover");doc.getElementById("rex").hidden=false}
+(()=>{const say=doc.getElementById("say"),st=doc.getElementById("sayt");if(!SPOT.takeover||!SPOT.say||!SPOT.say.length)return;
+ let k=0,tm=null;const nPl=()=>(doc.getElementById("plm")||{children:[]}).children.length||6;
+ const show=()=>{const m=SPOT.say[k%SPOT.say.length];st.textContent=(m[lang]||m.de).replace("{n}",nPl());say.dataset.act=m.act;say.hidden=false;requestAnimationFrame(()=>say.classList.add("on"))};
+ /* Rhythmus: Blase 6 s sichtbar, dann Pause, damit man das Gewächshaus sieht.
+    Pause 7 s in der ersten Runde, danach 20 s. */
+ const SHOW=6000,gap=()=>k>=SPOT.say.length?20000:7000;
+ const hide=()=>{say.classList.remove("on");setTimeout(()=>{if(!say.classList.contains("on"))say.hidden=true},400)};
+ const cycle=()=>{clearTimeout(tm);show();tm=setTimeout(()=>{hide();tm=setTimeout(()=>{k++;cycle()},gap())},SHOW)};
+ const next=()=>{k++;cycle()};
+ setTimeout(cycle,4000);
+ say.addEventListener("click",e=>{e.stopPropagation();const a=say.dataset.act||"";window.ghT&&ghT("rexi_say",a);
+  if(a==="water"){doc.querySelectorAll(".pot").forEach((p,i)=>{p.classList.remove("nudge");void p.offsetWidth;setTimeout(()=>p.classList.add("nudge"),i*90)});setTimeout(()=>doc.querySelectorAll(".pot").forEach(p=>p.classList.remove("nudge")),2600)}
+  else if(a.startsWith("demo:")){const b=doc.querySelector(`[data-play="${a.slice(5)}"]`);if(b)b.click()}
+  else if(a==="menu"){window._openPl&&window._openPl()}
+  else if(a==="spot"){window._goTo("spotlight")}
+  else if(a.startsWith("go:")){window._goTo(a.slice(3))}
+  else if(a.startsWith("game:")){const g=a.slice(5),b=doc.querySelector(`#g-${g} [data-d]`);if(b)b.click()}
+  hide();clearTimeout(tm);tm=setTimeout(next,gap())});
+ window._sayCustom=(txt,act)=>{clearTimeout(tm);say.classList.remove("on");setTimeout(()=>{st.textContent=txt;say.dataset.act=act;say.hidden=false;requestAnimationFrame(()=>say.classList.add("on"))},200);tm=setTimeout(()=>{hide();tm=setTimeout(next,gap())},SHOW+1500)};
+ window._sayRefresh=()=>{if(!say.hidden){const m=SPOT.say[k%SPOT.say.length];st.textContent=(m[lang]||m.de).replace("{n}",nPl())}};
+})();
+/* Handy: Pille im Gewächshaus öffnet das Spielbar-Menü */
+window._openPl=()=>{const pm=doc.getElementById("plm"),d=doc.getElementById("pld");if(!pm||!d)return;
+ doc.getElementById("pll").innerHTML=pm.innerHTML;doc.getElementById("pldh").textContent=`▶ ${pm.children.length} ${t("facts")[1]}`;
+ doc.getElementById("pldx").setAttribute("aria-label",lang==="en"?"Close":"Schliessen");window.ghOpen(d)};
+doc.getElementById("pld").addEventListener("click",e=>{const d=e.currentTarget;if(e.target.id==="pldx"||e.target===d||e.target.closest("#pll a,#pll button"))setTimeout(()=>d.close(),0)});
+function share(id){const g=id?G.find(x=>x.id===id):null,en=lang==="en",u="https://greenhouse-games.com/?von=teilen"+(g?"#g-"+g.id:""),
+ tx=g?(en?`Check out ${g.n} by Greenhouse Games`:`Schau mal: ${g.n} von Greenhouse Games`):(en?"Small games, grown in Richenthal: Greenhouse Games":"Kleine Spiele aus Richenthal: Greenhouse Games");
+ window.ghT&&ghT("teilen",id||"seite");
+ const toast=m=>{let el=doc.getElementById("toast");if(!el){el=doc.createElement("div");el.id="toast";el.setAttribute("role","status");doc.body.appendChild(el)}el.textContent=m;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),2600)};
+ const box=()=>{let el=doc.getElementById("shbox");if(!el){el=doc.createElement("div");el.id="shbox";el.setAttribute("role","dialog");doc.body.appendChild(el)}
+  el.innerHTML=`<b>${t("share")}</b><input readonly value="${u}" aria-label="Link"><div class="acts"><a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(tx+" "+u)}">WhatsApp</a><a class="btn" href="mailto:?subject=${encodeURIComponent("Greenhouse Games")}&body=${encodeURIComponent(tx+"\n"+u)}">E-Mail</a><button class="x" aria-label="${t("close")}">✕</button></div>`;
+  el.classList.add("on");const i=el.querySelector("input");i.focus();i.select();el.querySelector(".x").onclick=()=>el.classList.remove("on");el.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setTimeout(()=>el.classList.remove("on"),300)))};
+ const copy=()=>{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(()=>toast(t("shCopied")),box);else box()};
+ if(navigator.share){navigator.share({title:"Greenhouse Games",text:tx,url:u}).catch(e=>{if(!e||e.name!=="AbortError")copy()});return}
+ copy()}
+(function(){const m=location.hash.match(/^#g-(\w+)$/);if(m&&G.some(x=>x.id===m[1]))setTimeout(()=>{const c=doc.getElementById("g-"+m[1]);if(c)c.scrollIntoView({block:"center"});open(m[1])},600)})();
+window._goTo=id=>{const el=doc.getElementById(id);if(!el)return;const y=el.getBoundingClientRect().top+scrollY-70;try{scrollTo({top:y,behavior:"smooth"})}catch(e){scrollTo(0,y)}};
+doc.getElementById("wtip").addEventListener("click",e=>{e.stopPropagation();window.ghT&&ghT("wtip","klick");doc.querySelectorAll(".pot:not(.bloom)").forEach((p,i)=>{p.classList.remove("nudge");void p.offsetWidth;setTimeout(()=>p.classList.add("nudge"),i*90)});setTimeout(()=>doc.querySelectorAll(".pot").forEach(p=>p.classList.remove("nudge")),2600)});
+doc.getElementById("scpl").addEventListener("click",e=>{e.stopPropagation();window.ghT&&ghT("menu","pille_handy");window._openPl()});
+doc.addEventListener("mouseover",e=>{const c=e.target.closest(".card");if(!c)return;const v=c.querySelector("video.hv");if(v&&v.paused){const p=v.play();p&&p.catch(()=>{})}});
+doc.addEventListener("mouseout",e=>{const c=e.target.closest(".card");if(!c||c.contains(e.relatedTarget))return;const v=c.querySelector("video.hv");if(v)v.pause()});
+render();
+(()=>{const c=window.GH_SB;if(!(c&&c.url&&c.key))return;
+ fetch(c.url+"/rest/v1/rpc/water_totals",{method:"POST",headers:{apikey:c.key,Authorization:"Bearer "+c.key,"Content-Type":"application/json"},body:"{}"})
+ .then(r=>r.ok?r.json():null).then(j=>{if(!Array.isArray(j))return;GW={};GM={};GP={};j.forEach(x=>{GW[x.item]=+x.n||0;GM[x.item]=+x.m||0;GP[x.item]=+x.p||0});render();window._champSay&&window._champSay()}).catch(()=>{});
+})();
+const PH={de:{day:"Tag",dusk:"Dämmerung",night:"Nacht"},en:{day:"Day",dusk:"Dusk",night:"Night"}};let force=null;
+const phase=h=>h>=8&&h<17?"day":(h>=6&&h<8)||(h>=17&&h<20)?"dusk":"night";
+const tick=()=>{let hm="";try{hm=new Intl.DateTimeFormat("de-CH",{timeZone:"Europe/Zurich",hour:"2-digit",minute:"2-digit"}).format(new Date())}catch(e){const d=new Date();hm=d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")}
+ const p=force||phase(parseInt(hm,10));doc.getElementById("scene").dataset.p=p;doc.getElementById("clock").innerHTML=`<span class="cp">Richenthal </span>${hm} · ${PH[lang][p]}`};
+let ly=0;addEventListener("scroll",()=>{const y=scrollY,n=doc.querySelector("nav");n.classList.toggle("up",y>ly&&y>80);ly=y},{passive:true});
+window._tick=tick;wshow();tick();setInterval(tick,30000);
+doc.getElementById("clock").addEventListener("click",e=>{e.stopPropagation();const o=["day","dusk","night"],c=doc.getElementById("scene").dataset.p;force=o[(o.indexOf(c)+1)%3];tick()});
+}
+</script>
+
+<script>
+{
+/* ===== Kommentare =====
+   Live-Website: SUPABASE_URL und SUPABASE_KEY (anon key) eintragen, dann laufen die Kommentare über Supabase.
+   In der Claude-Vorschau laufen sie über die Artefakt-Datenbank. */
+const CFG={SUPABASE_URL:(window.GH_SB||{}).url||"",SUPABASE_KEY:(window.GH_SB||{}).key||""};
+const doc=document,L=()=>(doc.documentElement.lang==="en"?"en":"de");
+const TT=k=>{const el=doc.createElement("i");return (window._T&&window._T[L()][k])||k};
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const BAD=["arschloch","fick","fuck","shit","hure","wichser","bitch","nazi","porn","casino","viagra","crypto","bitcoin","idiot","spast","schlampe"];
+let ls={};try{ls=JSON.parse(localStorage.getItem("gh-cmt")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("gh-cmt",JSON.stringify(ls))}catch(e){}};
+let all=[],backend=null,db=null,owner=false,cur=null,opened=0,stars=0,unsub=null;
+/* --- Backends --- */
+const SB={
+  async list(){const r=await fetch(`${CFG.SUPABASE_URL}/rest/v1/comments?select=id,game,name,text,stars,ts&approved=eq.true&order=ts.desc&limit=500`,{headers:{apikey:CFG.SUPABASE_KEY,Authorization:"Bearer "+CFG.SUPABASE_KEY}});if(!r.ok)throw new Error(r.status);return (await r.json()).map(c=>({...c,ok:true}))},
+  async add(c){window.ghT&&ghT("comment",c.game);const r=await fetch(`${CFG.SUPABASE_URL}/rest/v1/comments`,{method:"POST",headers:{apikey:CFG.SUPABASE_KEY,Authorization:"Bearer "+CFG.SUPABASE_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({game:c.game,name:c.name,text:c.text,stars:c.stars})});if(!r.ok)throw new Error(r.status)}
+};
+const DB={
+  async list(){return all},
+  async add(c){window.ghT&&ghT("comment",c.game);await db.collection("comments").doc(c.id).set(c)},
+  async approve(id){await db.collection("comments").doc(id).update({ok:true})},
+  async del(id){await db.collection("comments").doc(id).delete()}
+};
+const init=async()=>{
+  if(CFG.SUPABASE_URL&&CFG.SUPABASE_KEY){backend=SB;try{all=await SB.list()}catch(e){all=[]}rates();return}
+  try{db=await claude.use("db");const u=await claude.use("user");owner=(await u?.isOwner())??false}catch(e){db=null}
+  if(!db){backend=null;return}
+  backend=DB;
+  unsub=db.collection("comments").onSnapshot(snap=>{all=(snap.docs||snap).map(d=>{const v=d.data?d.data():d;return {...v,id:v.id||d.id}});rates();if(cur)draw()},()=>{});
+};
+/* --- Sterne-Durchschnitt auf den Karten --- */
+const rates=()=>{doc.querySelectorAll("[data-rate]").forEach(el=>{const g=el.dataset.rate,c=all.filter(x=>x.game===g&&x.ok&&x.stars);if(!c.length){el.textContent="";return}
+  const avg=c.reduce((a,x)=>a+x.stars,0)/c.length;el.innerHTML=`★ ${avg.toFixed(1)} <small>(${c.length})</small>`})};
+window._rates=rates;
+/* --- Anzeige im Detail-Fenster --- */
+const fmt=ts=>{try{return new Date(ts).toLocaleDateString(L()==="en"?"en-GB":"de-CH",{day:"2-digit",month:"2-digit",year:"numeric"})}catch(e){return ""}};
+const starStr=n=>"★".repeat(n||0)+"☆".repeat(5-(n||0));
+const draw=(full)=>{const box=doc.getElementById("cmt");if(!box||!cur)return;
+  const gg=((window._G||[]).find(x=>x.id===cur))||{},play=!!(gg.link||gg.demo),idea=gg.s===0,en=L()==="en",q=play?"cT":idea?"cTi":"cTs";
+  const mine=new Set(ls.mine||[]);
+  const list=all.filter(c=>c.game===cur&&(c.ok||owner||mine.has(c.id))).sort((a,b)=>b.ts-a.ts);
+  const pend=owner?all.filter(c=>c.game===cur&&!c.ok).length:0;
+  const items=list.length?list.map(c=>`<div class="ci${c.ok?"":" pend"}"><div class="hd"><b>${esc(c.name)}</b>${c.stars?`<span class="st">${starStr(c.stars)}</span>`:""}<span>${fmt(c.ts)}</span>${c.ok?"":`<span class="pl">${TT("cWait")}</span>`}</div><p>${esc(c.text)}</p>${owner&&backend===DB?`<div class="adm">${c.ok?"":`<button data-ap="${esc(c.id)}">${TT("approve")}</button>`}<button data-dl="${esc(c.id)}">${TT("del")}</button></div>`:""}</div>`).join(""):`<p class="sub">${TT("cNone")}</p>`;
+  const form=backend?`<form class="cf" id="cf" novalidate>
+   <div class="row"><div class="stars" role="radiogroup" aria-label="Sterne">${[1,2,3,4,5].map(n=>`<button type="button" data-star="${n}" class="${n<=stars?"on":""}" aria-label="${n}">★</button>`).join("")}</div></div>
+   <input id="cn" maxlength="20" autocomplete="nickname" placeholder="${TT("cName")}" aria-label="${TT("cName")}" value="${esc(ls.name||"")}">
+   <input class="hp" id="cw" tabindex="-1" autocomplete="off" aria-hidden="true" placeholder="Website">
+   <textarea id="ct" maxlength="300" placeholder="${gg.cq?gg.cq[en?"en":"de"]:play?TT("cText"):idea?TT("cTexti"):TT("cTexts")}" aria-label="${TT("cText")}"></textarea>
+   <div class="row"><button class="pri" type="submit">${TT("cSend")}</button><span class="cmsg" id="cm"></span><span class="cnt" id="cc">0 / 300</span></div></form>`:`<p class="sub">${TT("cOff")}</p>`;
+  const lst=doc.getElementById("clist");
+  if(lst&&!full){lst.innerHTML=items;const pe=doc.getElementById("cpend");if(pe)pe.textContent=pend?` · ${pend} ${TT("pend")}`:"";return}
+  box.innerHTML=`<h3>${TT(q)}</h3><p class="sub">${TT("cSub")} <a href="datenschutz.html">${L()==="en"?"Privacy":"Datenschutz"}</a><b id="cpend" style="color:#ffb02e">${pend?` · ${pend} ${TT("pend")}`:""}</b></p>${form}<div class="clist" id="clist">${items}</div>`;
+};
+window._cmt=g=>{cur=g;opened=Date.now();stars=0;draw(true)};
+
+/* --- Prüfungen gegen Spam --- */
+const check=(name,text,hp)=>{
+  if(hp)return "eFast";
+  if(Date.now()-opened<4000)return "eFast";
+  if(!stars)return "eStar";
+  if(name.length<2||name.length>20)return "eName";
+  if(text.length<3||text.length>300)return "eText";
+  const both=(name+" "+text).toLowerCase();
+  if(/https?:|www\.|\.(com|ch|de|net|org|ru|io|xyz)\b|@[a-z0-9-]+\./i.test(both))return "eLink";
+  if(BAD.some(w=>both.replace(/[^a-zäöü]/g,"").includes(w)))return "eWord";
+  if(/(.)\1{6,}/.test(text))return "eText";
+  if(Date.now()-(ls.last||0)<60000)return "eRate";
+  if((ls.sent||[]).includes(text.toLowerCase()))return "eDup";
+  return "";
+};
+doc.addEventListener("input",e=>{if(e.target.id==="ct"){const c=doc.getElementById("cc");if(c)c.textContent=e.target.value.length+" / 300"}});
+doc.addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.star){stars=+b.dataset.star;doc.querySelectorAll("[data-star]").forEach(x=>x.classList.toggle("on",+x.dataset.star<=stars));return}
+  if(b.dataset.ap&&backend===DB){b.disabled=true;try{await DB.approve(b.dataset.ap)}catch(x){b.disabled=false}return}
+  if(b.dataset.dl&&backend===DB){b.disabled=true;try{await DB.del(b.dataset.dl)}catch(x){b.disabled=false}return}
+});
+doc.addEventListener("submit",async e=>{if(e.target.id!=="cf")return;e.preventDefault();
+  const m=doc.getElementById("cm"),name=doc.getElementById("cn").value.trim().replace(/\s+/g," "),text=doc.getElementById("ct").value.trim(),hp=doc.getElementById("cw").value;
+  const err=check(name,text,hp);if(err){m.className="cmsg err";m.textContent=TT(err);return}
+  const c={id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),game:cur,name,text,stars,ts:Date.now(),ok:false};
+  const btn=e.target.querySelector("button[type=submit]");btn.disabled=true;
+  try{await backend.add(c);ls.name=name;ls.last=Date.now();ls.sent=[...(ls.sent||[]).slice(-20),text.toLowerCase()];ls.mine=[...(ls.mine||[]).slice(-50),c.id];save();
+    if(backend===SB)all.push(c);stars=0;draw(true);const m2=doc.getElementById("cm");if(m2){m2.className="cmsg ok";m2.textContent=TT("cOk")}}
+  catch(x){btn.disabled=false;m.className="cmsg err";m.textContent="Fehler beim Senden. Bitte später nochmals versuchen."}
+});
+init();
+}
+</script>
+
+<script>
+/* Instagram: sichtbar ab Mo 4.1.2027 (Schweizer Zeit) oder mit ?insta=1 */
+(function(){try{
+ var d=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Zurich"}).format(new Date());
+ var on=d>="2027-01-04"||/[?&]insta=1\b/.test(location.search);
+ if(!on)return;
+ document.querySelectorAll("#igb,.igf").forEach(function(e){e.hidden=false});
+ document.querySelectorAll("[data-ig]").forEach(function(a){a.addEventListener("click",function(){window.ghT&&ghT("insta_klick",a.dataset.ig)})});
+}catch(e){}})();
+</script>
+</body>
+</html>

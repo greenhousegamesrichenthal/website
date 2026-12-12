@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dino Zahlencomputer</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="1; url=../?von=demo#dino"></head>
+<body style="background:#070b10;color:#eef7f1;font:16px sans-serif;padding:24px">Weiter zum <a href="../#dino" style="color:#6ee85a">Dino Zahlencomputer</a> …<script>
+/* Weiterleitung zur Dino-Seite. ?von=… und ?upgrade=GG-… werden mitgenommen. */
+var q=new URLSearchParams(location.search);if(!q.get("von"))q.set("von",q.get("upgrade")?"upgrade":"demo");
+location.replace("../?"+q.toString()+"#"+(q.get("upgrade")?"ord":"dino"));
+</script></body></html>

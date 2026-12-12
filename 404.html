@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seite nicht gefunden – Greenhouse Games</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070b10">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<style>
+@font-face{font-family:Outfit;font-weight:400;font-display:swap;src:url(/fonts/outfit-400.woff2) format("woff2")}
+@font-face{font-family:Outfit;font-weight:800;font-display:swap;src:url(/fonts/outfit-800.woff2) format("woff2")}
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#12241a,#070b10 70%);color:#eef7f1;font:17px/1.6 Outfit,system-ui,sans-serif;text-align:center;padding:24px}
+.pot{position:relative;width:170px;height:200px;margin:0 auto 10px}
+.pot img{position:absolute;left:50%;transform:translateX(-50%)}
+.pot .p{width:150px;bottom:0}
+.pot .s{width:84px;bottom:124px;z-index:2;animation:wob 3s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes wob{0%,100%{transform:translateX(-50%) rotate(-4deg)}50%{transform:translateX(-50%) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.pot .s{animation:none}}
+.code{font-weight:800;font-size:15px;letter-spacing:.2em;color:#d6ff3d}
+h1{font-weight:800;font-size:clamp(28px,6vw,42px);line-height:1.1;margin:6px 0 10px}
+p{color:#a3bab0;margin:0 auto 26px;max-width:34ch}
+a.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:14px;background:linear-gradient(120deg,#6ee85a,#16c9a6);color:#04110a;font-weight:800;text-decoration:none}
+.en{margin-top:28px;font-size:14px;color:#6f857b}
+.en a{color:#6ee85a}
+</style>
+</head>
+<body>
+<main>
+  <div class="pot"><img class="s" src="/img/plant-0b.webp" alt=""><img class="p" src="/img/pot.webp" alt=""></div>
+  <div class="code">404</div>
+  <h1>Hier wächst (noch) nichts.</h1>
+  <p>Diese Seite gibt es nicht. Vielleicht ist sie noch ein Samen, oder die Adresse hat einen Tippfehler.</p>
+  <a class="btn" href="/">Zum Gewächshaus</a>
+  <div class="en">Page not found. <a href="/">Back to the greenhouse</a></div>
+</main>
+</body>
+</html>
