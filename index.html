@@ -495,6 +495,7 @@ addEventListener("keydown",function(e){if(e.key==="Escape"){if(document.querySel
     }
   };
   W.addEventListener("DOMContentLoaded",function(){
+    try{if(localStorage.getItem("gh-ich")==="1"){var f=D.querySelector("footer");if(f){var m=D.createElement("p");m.id="meNote";m.textContent="🙈 Dieses Gerät wird in der Statistik nicht gezählt.";m.style.cssText="font-size:13px;opacity:.7;text-align:center;margin:12px 0 0";f.appendChild(m)}}}catch(e){}
     W.ghT("view",location.pathname.replace(/^.*\//,"")||"index.html");
     var secs=["top","spotlight","games","shop","story","contact"],done={};
     if("IntersectionObserver" in W){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting&&!done[x.target.id]){done[x.target.id]=1;W.ghT("section",x.target.id)}})},{threshold:.35});
@@ -924,12 +925,14 @@ doc.getElementById("pld").addEventListener("click",e=>{const d=e.currentTarget;i
 function share(id){const g=id?G.find(x=>x.id===id):null,en=lang==="en",u="https://greenhouse-games.com/?von=teilen"+(g?"#g-"+g.id:""),
  tx=g?(en?`Check out ${g.n} by Greenhouse Games`:`Schau mal: ${g.n} von Greenhouse Games`):(en?"Small games, grown in Richenthal: Greenhouse Games":"Kleine Spiele aus Richenthal: Greenhouse Games");
  window.ghT&&ghT("teilen",id||"seite");
- const toast=m=>{let el=doc.getElementById("toast");if(!el){el=doc.createElement("div");el.id="toast";el.setAttribute("role","status");doc.body.appendChild(el)}el.textContent=m;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),2600)};
- const box=()=>{let el=doc.getElementById("shbox");if(!el){el=doc.createElement("div");el.id="shbox";el.setAttribute("role","dialog");doc.body.appendChild(el)}
-  el.innerHTML=`<b>${t("share")}</b><input readonly value="${u}" aria-label="Link"><div class="acts"><a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(tx+" "+u)}">WhatsApp</a><a class="btn" href="mailto:?subject=${encodeURIComponent("Greenhouse Games")}&body=${encodeURIComponent(tx+"\n"+u)}">E-Mail</a><button class="x" aria-label="${t("close")}">✕</button></div>`;
+ const host=()=>doc.querySelector("dialog[open]")||doc.body;
+ const toast=m=>{let el=doc.getElementById("toast");if(!el){el=doc.createElement("div");el.id="toast";el.setAttribute("role","status")}host().appendChild(el);el.textContent=m;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),2600)};
+ const box=cp=>{let el=doc.getElementById("shbox");if(!el){el=doc.createElement("div");el.id="shbox";el.setAttribute("role","dialog")}host().appendChild(el);
+  el.innerHTML=`<b>${cp?t("shCopied"):t("share")}</b><input readonly value="${u}" aria-label="Link"><div class="acts"><a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(tx+" "+u)}">WhatsApp</a><a class="btn" href="mailto:?subject=${encodeURIComponent("Greenhouse Games")}&body=${encodeURIComponent(tx+"\n"+u)}">E-Mail</a><button class="x" aria-label="${t("close")}">✕</button></div>`;
   el.classList.add("on");const i=el.querySelector("input");i.focus();i.select();el.querySelector(".x").onclick=()=>el.classList.remove("on");el.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setTimeout(()=>el.classList.remove("on"),300)))};
- const copy=()=>{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(()=>toast(t("shCopied")),box);else box()};
- if(navigator.share){navigator.share({title:"Greenhouse Games",text:tx,url:u}).catch(e=>{if(!e||e.name!=="AbortError")copy()});return}
+ const copy=()=>{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(()=>box(true),()=>box(false));else box(false)};
+ /* Teilen-Menü des Systems nur auf Handy/Tablet; am Computer: Link kopieren und Auswahl WhatsApp/E-Mail zeigen */
+ if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({title:"Greenhouse Games",text:tx,url:u}).catch(e=>{if(!e||e.name!=="AbortError")copy()});return}
  copy()}
 (function(){const m=location.hash.match(/^#g-(\w+)$/);if(m&&G.some(x=>x.id===m[1]))setTimeout(()=>{const c=doc.getElementById("g-"+m[1]);if(c)c.scrollIntoView({block:"center"});open(m[1])},600)})();
 window._goTo=id=>{const el=doc.getElementById(id);if(!el)return;const y=el.getBoundingClientRect().top+scrollY-70;try{scrollTo({top:y,behavior:"smooth"})}catch(e){scrollTo(0,y)}};
