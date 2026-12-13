@@ -476,6 +476,8 @@ addEventListener("keydown",function(e){if(e.key==="Escape"){if(document.querySel
   var day=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Zurich"});
   var hour=+new Date().toLocaleString("en-GB",{timeZone:"Europe/Zurich",hour:"2-digit",hour12:false})%24;
   var wd=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Zurich"})).getDay();
+  /* Eigene Besuche (Gerät in der Verwaltung als «nicht zählen» markiert) und automatisierte Browser (Bots) nicht zählen */
+  var ME=false;try{ME=localStorage.getItem("gh-ich")==="1"}catch(e){}if(navigator.webdriver)ME=true;
   var dev=matchMedia("(max-width:720px)").matches?"handy":(matchMedia("(pointer:coarse)").matches?"tablet":"computer");
   var seen=null;try{seen=localStorage.getItem("gh-seen");localStorage.setItem("gh-seen",day)}catch(e){}
   var visit=!seen?"neu":(seen===day?"heute_schon":"wiederkehrend");
@@ -483,7 +485,7 @@ addEventListener("keydown",function(e){if(e.key==="Escape"){if(document.querySel
   try{var q=new URLSearchParams(location.search);if(q.get("von"))ref="von:"+q.get("von").slice(0,20)}catch(e){}
   var lang=function(){return D.documentElement.lang==="en"?"en":"de"};
   W.ghT=function(type,item,val){
-    if(N++>MAX)return;
+    if(ME||N++>MAX)return;
     var e={day:day,hour:hour,wd:wd,type:String(type).slice(0,20),item:item==null?null:String(item).slice(0,40),lang:lang(),dev:dev,visit:type==="view"?visit:null,ref:type==="view"?(ref||null):null,val:val==null?null:Math.round(val)};
     var c=W.GH_SB;
     if(c&&c.url&&c.key){
