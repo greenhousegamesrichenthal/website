@@ -112,8 +112,10 @@ td.em{text-align:left;font-variant-numeric:normal}
       <div class="ch" id="cDays"></div></section>
 
     <section class="card"><h2>Wie weit scrollen die Besucher?</h2><p class="sub">Anteil der Besuche, die einen Bereich gesehen haben.</p><div class="bars" id="cScroll"></div></section>
-    <section class="card"><h2>Was passiert nach dem Besuch?</h2><p class="sub">Anteil der Besuche mit mindestens einer solchen Aktion.</p><div class="bars" id="cFunnel"></div></section>
+    <section class="card"><h2>Was passiert nach dem Besuch?</h2><p class="sub">Aktionen im Verhältnis zu den Seitenaufrufen (gekappt bei 100 %). Da es keine Besucher-ID gibt, kann eine Person mehrfach zählen.</p><div class="bars" id="cFunnel"></div></section>
 
+    <section class="card"><h2>Dino-Verkaufstrichter</h2><p class="sub">Wie weit kommen Interessierte auf dem Weg zur Bestellung? Prozent jeweils im Vergleich zum Spotlight. «Bestellbereich» und «Häkchen» werden erst ab dem 26.12.2026 gemessen.</p><div class="bars" id="cDino"></div></section>
+    <section class="card"><h2>Kanäle im Vergleich</h2><p class="sub">Pro Quelle: Besuche und was danach passiert. Aktionen pro Kanal werden erst ab dem 26.12.2026 gemessen, Besuche schon länger.</p><div class="tw"><table id="tRef"></table></div></section>
     <section class="card full"><h2>Spiele im Vergleich</h2><p class="sub">Klick auf eine Spalte sortiert. Gelb ist jeweils der höchste Wert.</p><div class="tw"><table id="tGames"></table></div></section>
 
     <section class="card"><h2>Geräte</h2><div class="bars" id="cDev"></div><h2 style="margin-top:18px">Sprache</h2><div class="bars" id="cLang"></div></section>
@@ -223,6 +225,7 @@ function slice(ev,days,back){ // back=0 aktueller Zeitraum, 1 = davor
   const to=addDays(today,-days*back),from=addDays(to,-days+1);
   return ev.filter(e=>e.day>=from&&e.day<=to);
 }
+function fmtLong(v){if(!v)return "0:00";v=Math.round(v);const h=Math.floor(v/3600),m=Math.floor(v%3600/60),x=String(v%60).padStart(2,"0");return h?`${h} h ${String(m).padStart(2,"0")} min`:`${m}:${x} min`}
 function stats(ev){
   const views=ev.filter(e=>e.type==="view"),cnt=t=>ev.filter(e=>e.type===t).length;
   const visitors=views.filter(e=>e.visit!=="heute_schon").length;
@@ -230,7 +233,7 @@ function stats(ev){
   const acts=ev.filter(e=>!["view","section","demo_end","demo_timeup"].includes(e.type)).length;
   return{views:views.length,visitors,neu:views.filter(e=>e.visit==="neu").length,
     back:views.filter(e=>e.visit==="wiederkehrend").length,
-    demo:cnt("demo_start"),demoAvg:de.length?de.reduce((s,e)=>s+e.val,0)/de.length:null,
+    demo:cnt("demo_start"),demoAvg:de.length?de.reduce((s,e)=>s+e.val,0)/de.length:null,demoSum:de.reduce((s,e)=>s+e.val,0),
     play:cnt("play_link"),water:cnt("water"),signup:cnt("signup"),comment:cnt("comment"),details:cnt("details"),
     perVisit:views.length?acts/views.length:null};
 }
@@ -281,11 +284,11 @@ function drawDays(ev){
   el.append(svg,tip);
 }
 function drawGames(ev){
-  const cols=[["details","Details"],["gameplay","Gameplay"],["screenshot","Screenshots"],["demo_start","Demo-Starts"],["demo_avg","Ø Demo-Zeit"],["play_link","Spielen-Klicks"],["water","Gegossen"],["comment","Kommentare"],["teilen","Geteilt"]];
-  const rows={};Object.keys(GAMES).forEach(g=>rows[g]={g,details:0,gameplay:0,screenshot:0,demo_start:0,play_link:0,water:0,comment:0,teilen:0,_ds:0,_dn:0});
+  const cols=[["details","Details"],["gameplay","Gameplay"],["screenshot","Screenshots"],["demo_start","Demo-Starts"],["demo_avg","Ø Demo-Zeit"],["demo_sum","Demo-Zeit total"],["demo_full","Bis zum Ende"],["play_link","Spielen-Klicks"],["water","Gegossen"],["comment","Kommentare"],["teilen","Geteilt"]];
+  const rows={};Object.keys(GAMES).forEach(g=>rows[g]={g,details:0,gameplay:0,screenshot:0,demo_start:0,play_link:0,water:0,comment:0,teilen:0,_ds:0,_dn:0,_tu:0});
   ev.forEach(e=>{let g=e.item;if(e.type==="play_link"&&HOST2G[g])g=HOST2G[g];if(!rows[g])return;
-    if(e.type==="demo_end"&&e.val!=null){rows[g]._ds+=e.val;rows[g]._dn++}else if(rows[g][e.type]!=null)rows[g][e.type]++});
-  Object.values(rows).forEach(r=>r.demo_avg=r._dn?r._ds/r._dn:null);
+    if(e.type==="demo_timeup"){rows[g]._tu++}else if(e.type==="demo_end"&&e.val!=null){rows[g]._ds+=e.val;rows[g]._dn++}else if(rows[g][e.type]!=null)rows[g][e.type]++});
+  Object.values(rows).forEach(r=>{r.demo_avg=r._dn?r._ds/r._dn:null;r.demo_sum=r._ds||0;r.demo_full=r.demo_start?Math.min(1,r._tu/r.demo_start):null});
   let list=Object.values(rows).filter(r=>cols.some(([k])=>r[k]));
   const sk=drawGames.sort||"water";list.sort((a,b)=>(b[sk]||0)-(a[sk]||0));
   const max={};cols.forEach(([k])=>max[k]=Math.max(0,...list.map(r=>r[k]||0)));
@@ -294,7 +297,7 @@ function drawGames(ev){
   const hr=t.insertRow();const h0=D.createElement("th");h0.textContent="Spiel";hr.append(h0);
   cols.forEach(([k,l])=>{const th=D.createElement("th");th.textContent=l;if(k===sk)th.setAttribute("aria-sort","descending");th.onclick=()=>{drawGames.sort=k;drawGames(ev)};hr.append(th)});
   list.forEach(r=>{const tr=t.insertRow();tr.insertCell().textContent=GAMES[r.g];
-    cols.forEach(([k])=>{const c=tr.insertCell();const v=r[k];c.textContent=k==="demo_avg"?(v==null?"–":Math.floor(v/60)+":"+String(Math.round(v%60)).padStart(2,"0")+" min"):fmt(v);if(v&&v===max[k])c.className="hot"})});
+    cols.forEach(([k])=>{const c=tr.insertCell();const v=r[k];c.textContent=k==="demo_avg"?(v==null?"–":Math.floor(Math.round(v)/60)+":"+String(Math.round(v)%60).padStart(2,"0")+" min"):k==="demo_sum"?(v?fmtLong(v):"–"):k==="demo_full"?(v==null?"–":pct(v)):fmt(v);if(v&&v===max[k])c.className="hot"})});
 }
 function drawHeat(ev){
   const el=$("cHeat");el.innerHTML="";
@@ -310,8 +313,8 @@ function render(){
   $("lead").textContent=`Auswertung aus ${label}: ${fmt(cur.length)} gezählte Ereignisse.`;
   $("demoNote").hidden=src==="live";
   $("demoNote").textContent=src==="demo"?"Vorschau mit erfundenen Beispieldaten. Echte Zahlen erscheinen, sobald die Datenbank (Supabase) angeschlossen ist.":"Deine eigenen Testklicks auf diesem Gerät, solange die Datenbank noch nicht angeschlossen ist.";
-  const K=[["Besucher",a.visitors,b.visitors],["Neue Besucher",a.neu,b.neu],["Wiederkehrende",a.back,b.back],["Seitenaufrufe",a.views,b.views],["Aktionen pro Besuch",a.perVisit,b.perVisit,1],["Spiele geöffnet (Details)",a.details,b.details],["Demo-Starts",a.demo,b.demo],["Ø Demo-Spielzeit",a.demoAvg,b.demoAvg,"t"],["Spielen-Klicks (extern)",a.play,b.play],["Kannen gegossen",a.water,b.water],["Anmeldungen",a.signup,b.signup],["Kommentare",a.comment,b.comment]];
-  $("kpis").innerHTML="";K.forEach(([l,v,p,f])=>{const d=D.createElement("div");d.className="k";const s=D.createElement("span");s.textContent=l;const bb=D.createElement("b");bb.textContent=f==="t"?(v==null?"–":Math.floor(v/60)+":"+String(Math.round(v%60)).padStart(2,"0")):f?(v==null?"–":v.toLocaleString("de-CH",{maximumFractionDigits:1})):fmt(v);d.append(s,bb);d.insertAdjacentHTML("beforeend",delta(v,p));$("kpis").append(d)});
+  const K=[["Besucher",a.visitors,b.visitors],["Neue Besucher",a.neu,b.neu],["Wiederkehrende",a.back,b.back],["Seitenaufrufe",a.views,b.views],["Aktionen pro Besuch",a.perVisit,b.perVisit,1],["Spiele geöffnet (Details)",a.details,b.details],["Demo-Starts",a.demo,b.demo],["Ø Demo-Spielzeit",a.demoAvg,b.demoAvg,"t"],["Demo-Zeit total",a.demoSum,b.demoSum,"T"],["Spielen-Klicks (extern)",a.play,b.play],["Kannen gegossen",a.water,b.water],["Anmeldungen",a.signup,b.signup],["Kommentare",a.comment,b.comment]];
+  $("kpis").innerHTML="";K.forEach(([l,v,p,f])=>{const d=D.createElement("div");d.className="k";const s=D.createElement("span");s.textContent=l;const bb=D.createElement("b");bb.textContent=f==="T"?fmtLong(v):f==="t"?(v==null?"–":Math.floor(Math.round(v)/60)+":"+String(Math.round(v)%60).padStart(2,"0")):f?(v==null?"–":v.toLocaleString("de-CH",{maximumFractionDigits:1})):fmt(v);d.append(s,bb);d.insertAdjacentHTML("beforeend",delta(v,p));$("kpis").append(d)});
   drawDays(cur);
   const views=a.views||0;
   const secC=countBy(cur,e=>e.item,e=>e.type==="section");
@@ -319,13 +322,23 @@ function render(){
   const per=t=>views?cur.filter(e=>e.type===t).length/views:0;
   bars($("cFunnel"),[["Pflanze gegossen",per("water")],["Spiel-Details geöffnet",per("details")],["Demo gestartet",per("demo_start")],["Extern gespielt",per("play_link")],["Für Benachrichtigung angemeldet",per("signup")],["Kommentar geschrieben",per("comment")]].map(([l,v])=>[l,Math.min(v,1),pct(Math.min(v,1))]),{max:1});
   drawGames(cur);
+  { const sp=(secC.spotlight||0),n=(t,it)=>cur.filter(e=>e.type===t&&(it==null||e.item===it)).length;
+    const steps=[["Spotlight gesehen",sp],["Demo gestartet",n("demo_start","dino")],["Demo-Ende erreicht",n("demo_timeup","dino")],["«Bestellen» im Spotlight",n("bestellen_spotlight")],["Bestellbereich erreicht",n("bestellbereich")],["Häkchen Kaufbedingungen gesetzt",n("haken")],["Ohne Häkchen versucht",n("bestell_ohne_haken")],["Bestell-E-Mail geöffnet",n("mail","bestellung")]];
+    bars($("cDino"),steps.map(([l,v])=>[l,v,`${fmt(v)}${sp?" · "+pct(v/sp):""}`])); }
+  { const rn=r=>r?(r==="von:demo"?"Dino-Demo":r==="von:teilen"?"Geteilter Link":r.replace(/^von:/,"")):"Direkt";
+    const R={};cur.forEach(e=>{const k=rn(e.ref);const x=R[k]||(R[k]={k,v:0,d:0,w:0,p:0,s:0,a:0});
+      if(e.type==="view")x.v++;else if(e.day>="2026-12-26"){if(e.type==="demo_start")x.d++;if(e.type==="water")x.w++;if(e.type==="play_link")x.p++;if(e.type==="signup")x.s++;if(!["section","demo_end","demo_timeup"].includes(e.type))x.a++}});
+    const list=Object.values(R).filter(x=>x.v).sort((a,b)=>b.v-a.v),t=$("tRef");t.innerHTML="";
+    if(!list.length){t.innerHTML='<tr><td class="empty">Noch keine Daten.</td></tr>'}else{
+      const hr=t.insertRow();["Quelle","Besuche","Demo-Starts","Gegossen","Extern gespielt","Anmeldungen","Aktionen/Besuch"].forEach(h=>{const th=D.createElement("th");th.textContent=h;hr.append(th)});
+      list.forEach(x=>{const r=t.insertRow();[x.k,fmt(x.v),fmt(x.d),fmt(x.w),fmt(x.p),fmt(x.s),x.a?(x.a/x.v).toLocaleString("de-CH",{maximumFractionDigits:1}):"–"].forEach(v=>r.insertCell().textContent=v)})}}
   const cv=cur.filter(e=>e.type==="view");
   const dv=countBy(cv,e=>e.dev);bars($("cDev"),[["Handy",dv.handy||0],["Computer",dv.computer||0],["Tablet",dv.tablet||0]].map(([l,v])=>[l,v,`${fmt(v)} · ${pct(cv.length?v/cv.length:null)}`]));
   const lg=countBy(cv,e=>e.lang);bars($("cLang"),[["Deutsch",lg.de||0],["Englisch",lg.en||0]].map(([l,v])=>[l,v,`${fmt(v)} · ${pct(cv.length?v/cv.length:null)}`]));
   const rf=countBy(cv,e=>e.ref?(e.ref==="von:demo"?"Dino-Demo (Zur Vollversion)":e.ref==="von:teilen"?"Geteilter Link (Teilen-Knopf)":e.ref.replace(/^von:/,"Link: ")):"Direkt");
   bars($("cRef"),Object.entries(rf).sort((x,y)=>y[1]-x[1]).slice(0,10));
   drawHeat(cur);
-  const NAMES={water:"Giessen",details:"Details",demo_start:"Demo",play_link:"Spielen",gameplay:"Gameplay",screenshot:"Screenshot",filter:"Filter",menu:"Menü",rexi:"Rexi",signup:"Anmeldung",comment:"Kommentar",mail:"E-Mail",sprache:"Sprache",tageszeit:"Tageszeit",nav:"Navigation",hero_btn:"Startseite",vormerken_offen:"Vormerken",teilen:"Geteilt",bluete_klick:"Blüte angetippt",wtip:"Giess-Hinweis",bestellen_spotlight:"Bestellen (Spotlight)",bestell_ohne_haken:"Bestellen ohne Häkchen",insta_klick:"Instagram-Klick"};
+  const NAMES={water:"Giessen",details:"Details",demo_start:"Demo",play_link:"Spielen",gameplay:"Gameplay",screenshot:"Screenshot",filter:"Filter",menu:"Menü",rexi:"Rexi",signup:"Anmeldung",comment:"Kommentar",mail:"E-Mail",sprache:"Sprache",tageszeit:"Tageszeit",nav:"Navigation",hero_btn:"Startseite",vormerken_offen:"Vormerken",teilen:"Geteilt",bluete_klick:"Blüte angetippt",wtip:"Giess-Hinweis",bestellen_spotlight:"Bestellen (Spotlight)",bestell_ohne_haken:"Bestellen ohne Häkchen",insta_klick:"Instagram-Klick",bestellbereich:"Bestellbereich",haken:"Häkchen gesetzt"};
   const top=countBy(cur,e=>`${NAMES[e.type]||e.type}: ${GAMES[e.item]||GAMES[HOST2G[e.item]]||e.item||""}`,e=>!["view","section","demo_end","demo_timeup"].includes(e.type));
   bars($("cTop"),Object.entries(top).sort((x,y)=>y[1]-x[1]).slice(0,15));
   const c=t=>cur.filter(e=>e.type===t).length;
