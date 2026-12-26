@@ -143,7 +143,7 @@ td.em{text-align:left;font-variant-numeric:normal}
   <div class="banner" id="sNote" hidden>Vorschau mit erfundenen Beispiel-Adressen.</div>
   <div class="kpis" id="sK"></div>
   <div class="tools">
-    <div class="seg" id="sFilt"><button data-t="all" aria-pressed="true">Alle</button><button data-t="allgemein">Allgemein</button><button data-t="dino">Dino</button></div>
+    <div class="seg" id="sFilt"><button data-t="all" aria-pressed="true">Alle</button><button data-t="allgemein">Allgemein</button><button data-t="dino">Dino</button><button data-t="wortkette">Wortkette-Test</button></div>
     <button class="b" id="sCopy">Adressen kopieren (für BCC)</button>
     <button class="b" id="sCsv">Als CSV herunterladen</button>
     <span class="msg" id="sMsg"></span>
@@ -154,7 +154,7 @@ td.em{text-align:left;font-variant-numeric:normal}
 <script>
 (function(){
 const D=document,$=id=>D.getElementById(id),C=window.GH_SB||{},LIVE=!!(C.url&&C.key);
-const GAMES={cave:"Cave Dash",wort:"Wortkette",fade:"Fade.io",dec:"Decider",pent:"Fünfkampf Challenge",brain:"Boxenstopp",man:"Sport-Manager",dino:"Dino Zahlencomputer",eseli:"Eseli hilft dem Samichlaus"};
+const GAMES={glb:"Gletscherblitz",cave:"Cave Dash",wort:"Wortkette",fade:"Fade.io",dec:"Decider",pent:"Fünfkampf Challenge",brain:"Boxenstopp",man:"Sport-Manager",dino:"Dino Zahlencomputer",eseli:"Eseli hilft dem Samichlaus"};
 const HOST2G={"playgama.ai":"cave","decider-jo18.onrender.com":"dec","sng-uffikon.ch":"eseli"};
 const SEC=[["top","Gewächshaus (oben)"],["spotlight","Spotlight Dino"],["games","Spieleliste"],["shop","Werkstatt"],["story","Über mich"],["contact","Benachrichtigen"]];
 const WD=["So","Mo","Di","Mi","Do","Fr","Sa"];
@@ -338,11 +338,11 @@ function render(){
   const rf=countBy(cv,e=>e.ref?(e.ref==="von:demo"?"Dino-Demo (Zur Vollversion)":e.ref==="von:teilen"?"Geteilter Link (Teilen-Knopf)":e.ref.replace(/^von:/,"Link: ")):"Direkt");
   bars($("cRef"),Object.entries(rf).sort((x,y)=>y[1]-x[1]).slice(0,10));
   drawHeat(cur);
-  const NAMES={water:"Giessen",details:"Details",demo_start:"Demo",play_link:"Spielen",gameplay:"Gameplay",screenshot:"Screenshot",filter:"Filter",menu:"Menü",rexi:"Rexi",signup:"Anmeldung",comment:"Kommentar",mail:"E-Mail",sprache:"Sprache",tageszeit:"Tageszeit",nav:"Navigation",hero_btn:"Startseite",vormerken_offen:"Vormerken",teilen:"Geteilt",bluete_klick:"Blüte angetippt",wtip:"Giess-Hinweis",bestellen_spotlight:"Bestellen (Spotlight)",bestell_ohne_haken:"Bestellen ohne Häkchen",insta_klick:"Instagram-Klick",bestellbereich:"Bestellbereich",haken:"Häkchen gesetzt",kommentar_btn:"Kommentar-Knopf"};
+  const NAMES={water:"Giessen",details:"Details",demo_start:"Demo",play_link:"Spielen",gameplay:"Gameplay",screenshot:"Screenshot",filter:"Filter",menu:"Menü",rexi:"Rexi",signup:"Anmeldung",comment:"Kommentar",mail:"E-Mail",sprache:"Sprache",tageszeit:"Tageszeit",nav:"Navigation",hero_btn:"Startseite",vormerken_offen:"Vormerken",teilen:"Geteilt",bluete_klick:"Blüte angetippt",wtip:"Giess-Hinweis",bestellen_spotlight:"Bestellen (Spotlight)",bestell_ohne_haken:"Bestellen ohne Häkchen",insta_klick:"Instagram-Klick",bestellbereich:"Bestellbereich",haken:"Häkchen gesetzt",kommentar_btn:"Kommentar-Knopf",wk_runde:"Wortkette-Runde",wk_punkte:"Wortkette-Ergebnis",wk_hinweis:"Wortkette-Hinweis"};
   const top=countBy(cur,e=>`${NAMES[e.type]||e.type}: ${GAMES[e.item]||GAMES[HOST2G[e.item]]||e.item||""}`,e=>!["view","section","demo_end","demo_timeup"].includes(e.type));
   bars($("cTop"),Object.entries(top).sort((x,y)=>y[1]-x[1]).slice(0,15));
   const c=t=>cur.filter(e=>e.type===t).length;
-  bars($("cMisc"),[["Rexi angeklickt",c("rexi")],["Tageszeit gewechselt",c("tageszeit")],["Menü «spielbar» geöffnet",c("menu")],["Filter benutzt",c("filter")],["Sprache gewechselt",c("sprache")],["Demo-Zeit aufgebraucht",c("demo_timeup")],["Seite oder Spiel geteilt",c("teilen")],["Blühenden Topf angetippt",c("bluete_klick")],["Giess-Hinweis angeklickt",c("wtip")],["«Kommentar schreiben» auf Karte",c("kommentar_btn")],["«Kommentar schreiben» auf Karte",c("kommentar_btn")],["Instagram-Klicks (Band)",cur.filter(e=>e.type==="insta_klick"&&e.item==="band").length],["Instagram-Klicks (Footer)",cur.filter(e=>e.type==="insta_klick"&&e.item==="footer").length],["Bestellen im Spotlight",c("bestellen_spotlight")],["Bestellen ohne Häkchen versucht",c("bestell_ohne_haken")],["Bestell-E-Mail geöffnet",cur.filter(e=>e.type==="mail"&&e.item==="bestellung").length],["Kaufbedingungen geöffnet",cur.filter(e=>e.type==="nav"&&e.item==="kaufbedingungen").length],["Andere E-Mail geöffnet",cur.filter(e=>e.type==="mail"&&e.item!=="bestellung").length]]);
+  bars($("cMisc"),[["Rexi angeklickt",c("rexi")],["Tageszeit gewechselt",c("tageszeit")],["Menü «spielbar» geöffnet",c("menu")],["Filter benutzt",c("filter")],["Sprache gewechselt",c("sprache")],["Demo-Zeit aufgebraucht",c("demo_timeup")],["Seite oder Spiel geteilt",c("teilen")],["Blühenden Topf angetippt",c("bluete_klick")],["Giess-Hinweis angeklickt",c("wtip")],["«Kommentar schreiben» auf Karte",c("kommentar_btn")],["Wortkette Mini: Runden gespielt",c("wk_runde")],["Wortkette Mini: Ø Punkte pro Runde",(()=>{const a=cur.filter(e=>e.type==="wk_punkte"&&e.val!=null);return a.length?Math.round(a.reduce((x,e)=>x+e.val,0)/a.length):0})()],["Wortkette Mini: Hinweis genutzt",c("wk_hinweis")],["Wortkette Mini: Testspieler angemeldet",cur.filter(e=>e.type==="signup"&&e.item==="wortkette").length],["Instagram-Klicks (Band)",cur.filter(e=>e.type==="insta_klick"&&e.item==="band").length],["Instagram-Klicks (Footer)",cur.filter(e=>e.type==="insta_klick"&&e.item==="footer").length],["Bestellen im Spotlight",c("bestellen_spotlight")],["Bestellen ohne Häkchen versucht",c("bestell_ohne_haken")],["Bestell-E-Mail geöffnet",cur.filter(e=>e.type==="mail"&&e.item==="bestellung").length],["Kaufbedingungen geöffnet",cur.filter(e=>e.type==="nav"&&e.item==="kaufbedingungen").length],["Andere E-Mail geöffnet",cur.filter(e=>e.type==="mail"&&e.item!=="bestellung").length]]);
   $("foot").textContent=`Stand: ${new Date().toLocaleString("de-CH",{timeZone:"Europe/Zurich"})} · Gezählt ohne Cookies, ohne IP-Adressen und ohne Besucher-ID.`;
 }
 
@@ -401,12 +401,12 @@ async function cAct(c,what){
 const sList=()=>SG.filter(x=>sF==="all"||x.topic===sF);
 function drawSig(){
   const k=$("sK");k.innerHTML="";
-  [["Anmeldungen total",SG.length],["Allgemein",SG.filter(x=>x.topic==="allgemein").length],["Dino vormerken",SG.filter(x=>x.topic==="dino").length],["Letzte 7 Tage",SG.filter(x=>x.ts>=addDays(today,-6)).length]]
+  [["Anmeldungen total",SG.length],["Allgemein",SG.filter(x=>x.topic==="allgemein").length],["Dino vormerken",SG.filter(x=>x.topic==="dino").length],["Wortkette-Test",SG.filter(x=>x.topic==="wortkette").length],["Letzte 7 Tage",SG.filter(x=>x.ts>=addDays(today,-6)).length]]
    .forEach(([l,v])=>{const d=D.createElement("div");d.className="k";const sp=D.createElement("span");sp.textContent=l;const b=D.createElement("b");b.textContent=fmt(v);d.append(sp,b);k.append(d)});
   const t=$("sTab");t.innerHTML="";const list=sList();
   if(!list.length){t.innerHTML='<tr><td class="empty">Noch keine Anmeldungen.</td></tr>';return}
   const hr=t.insertRow();["E-Mail","Thema","Sprache","Datum",""].forEach(h=>{const th=D.createElement("th");th.textContent=h;hr.append(th)});
-  list.forEach(x=>{const r=t.insertRow();const e=r.insertCell();e.className="em";e.textContent=x.email;r.insertCell().textContent=x.topic==="dino"?"Dino":"Allgemein";r.insertCell().textContent=x.lang==="en"?"EN":"DE";r.insertCell().textContent=dt(x.ts);
+  list.forEach(x=>{const r=t.insertRow();const e=r.insertCell();e.className="em";e.textContent=x.email;r.insertCell().textContent=x.topic==="dino"?"Dino":x.topic==="wortkette"?"Wortkette-Test":"Allgemein";r.insertCell().textContent=x.lang==="en"?"EN":"DE";r.insertCell().textContent=dt(x.ts);
     const c=r.insertCell();const b=D.createElement("button");b.className="b del";b.textContent="Abmelden";b.onclick=()=>sDel(x);c.append(b)});
 }
 async function sDel(x){

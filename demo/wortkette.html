@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Wortkette Mini · Greenhouse Games</title>
+<style>
+@font-face{font-family:Outfit;src:url(../fonts/outfit-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Outfit;src:url(../fonts/outfit-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Outfit;src:url(../fonts/outfit-800.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--bgT:#1E1B4B;--bgB:#120C2E;--card:#2A2354;--card2:#362A6B;--line:#4C3A7A;--pink:#FF5D8F;--cyan:#22D3EE;--amber:#FFB84D;--ink:#F5F3FF;--mut:#A99FC9;--err:#FF5470;--ok:#4ADE80}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--bgT),var(--bgB));overflow:hidden;-webkit-tap-highlight-color:transparent}
+.blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.35;pointer-events:none;z-index:0}
+.b1{width:340px;height:340px;background:var(--pink);top:-120px;right:-120px}
+.b2{width:320px;height:320px;background:#3b5bdb;bottom:-140px;left:-140px}
+.fl{position:fixed;font:800 64px ui-monospace,Menlo,Consolas,monospace;color:#fff;opacity:.04;pointer-events:none;z-index:0;user-select:none}
+.app{position:relative;z-index:1;height:100%;max-width:560px;margin:0 auto;padding:14px 16px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+button{font:inherit;cursor:pointer;border:0}
+.scr{display:flex;flex-direction:column;flex:1;min-height:0}
+.scr[hidden]{display:none}
+/* Intro */
+.intro{justify-content:center;text-align:center;gap:14px;overflow-y:auto}
+.intro img{width:84px;height:84px;margin:0 auto;border-radius:20px;box-shadow:0 8px 30px rgba(255,93,143,.35)}
+h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-.01em}
+h1 span{color:var(--pink)}
+.lead{color:var(--mut);line-height:1.5;margin:0 auto;max-width:440px;font-size:16px}
+.ex{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px;font-weight:600;font-size:15px}
+.ex b{color:var(--cyan)}.ex i{font-style:normal;color:var(--mut)}
+.left{color:var(--amber);font-weight:600;font-size:15px}
+.big{min-height:54px;padding:0 26px;border-radius:16px;background:linear-gradient(90deg,var(--pink),var(--amber));color:#1a1033;font-weight:800;font-size:18px;box-shadow:0 8px 24px rgba(255,93,143,.3)}
+.big:disabled{opacity:.55;cursor:default}
+.lnk{background:none;color:var(--mut);text-decoration:underline;font-size:13px;padding:8px;min-height:44px}
+/* Spiel */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.st{border:1.5px solid;border-radius:14px;padding:7px 10px;background:rgba(42,35,84,.7)}
+.st span{display:block;font-size:11px;font-weight:600;letter-spacing:.08em}
+.st b{display:block;font-size:24px;font-weight:800;line-height:1.15}
+.c1{border-color:var(--cyan);color:var(--cyan)}.c2{border-color:var(--amber);color:var(--amber)}.c3{border-color:var(--pink);color:var(--pink)}
+.st b{color:var(--ink)}
+.st.low{animation:pulse 1s infinite}@keyframes pulse{50%{border-color:var(--err)}}
+.chain{flex:1;min-height:0;overflow-y:auto;margin:12px 0 8px;padding:2px 2px 4px;scroll-behavior:smooth}
+.tile{background:var(--card);border-radius:10px;border-left:3px solid var(--pink);padding:12px 14px;text-align:center;font-size:19px;font-weight:600;word-break:break-word}
+.tile b{font-weight:800}
+.conn{width:3px;height:14px;margin:0 auto;border-radius:2px}
+.next{border:1.5px solid var(--amber);border-radius:14px;padding:12px;text-align:center;font-size:19px;font-weight:600;background:rgba(255,184,77,.08)}
+.next b{font-weight:800}.next i{font-style:normal;color:var(--mut)}
+.row{display:flex;gap:8px;margin-top:10px}
+#in{flex:1;min-width:0;min-height:52px;border-radius:14px;border:1.5px solid var(--pink);background:var(--card);color:var(--ink);font:600 19px Outfit,system-ui,sans-serif;padding:0 14px;outline:none}
+#in:focus{box-shadow:0 0 0 3px rgba(255,93,143,.3)}
+#add{min-height:52px;padding:0 16px;border-radius:14px;background:linear-gradient(90deg,var(--pink),var(--amber));color:#1a1033;font-weight:800;font-size:17px}
+.msg{min-height:22px;margin-top:6px;color:var(--err);font-size:14px;font-weight:600;text-align:center}
+.msg.ok{color:var(--ok)}
+.row2{display:flex;gap:8px;margin-top:4px}
+#hint{flex:1;min-height:46px;border-radius:99px;border:1.5px solid var(--amber);background:none;color:var(--amber);font-weight:600;font-size:15px}
+#hint:disabled{opacity:.45;cursor:default}
+#quit{min-height:46px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:none;color:var(--mut);font-weight:600;font-size:15px}
+/* Ende */
+.end{overflow-y:auto;gap:12px;text-align:center;padding-top:6px}
+.end h2{margin:6px 0 0;font-size:28px;font-weight:800;color:var(--pink)}
+.sum{font-size:20px;font-weight:600}
+.rec{color:var(--amber);font-weight:800;font-size:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--mut);font-size:15px;line-height:1.5;text-align:left}
+.box b{color:var(--ink)}
+.cta{border:1.5px solid var(--cyan);background:rgba(34,211,238,.07);border-radius:16px;padding:14px;text-align:left}
+.cta h3{margin:0 0 4px;font-size:18px;color:var(--cyan)}
+.cta p{margin:0 0 10px;color:var(--mut);font-size:14px;line-height:1.45}
+.cta form{display:flex;gap:8px;flex-wrap:wrap}
+.cta form[hidden]{display:none}.cta input{flex:1;min-width:180px;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bgB);color:var(--ink);font:400 16px Outfit,system-ui,sans-serif;padding:0 12px}
+.cta button{min-height:48px;padding:0 16px;border-radius:12px;background:var(--cyan);color:#06222a;font-weight:800}
+.cta .th{color:var(--ok);font-weight:600;margin-top:8px;font-size:14px}
+.cta small{display:block;margin-top:8px;color:var(--mut);font-size:12px}
+.cta small a{color:var(--mut)}
+.done{color:var(--amber);font-weight:600}
+/* Quellen */
+.ov{position:fixed;inset:0;background:rgba(10,6,30,.85);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+.ov[hidden]{display:none}
+.ov div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:480px;color:var(--mut);font-size:14px;line-height:1.55}
+.ov h3{margin:0 0 8px;color:var(--ink)}
+.ov button{margin-top:12px;min-height:44px;padding:0 18px;border-radius:12px;background:var(--card2);color:var(--ink);font-weight:600}
+@media (max-height:620px){.st b{font-size:20px}.tile,.next{padding:9px;font-size:17px}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<div class="fl" style="top:12%;left:6%">W</div><div class="fl" style="top:38%;right:8%">K</div><div class="fl" style="bottom:22%;left:14%">E</div><div class="fl" style="bottom:6%;right:20%">T</div>
+
+<main class="app">
+  <!-- Start -->
+  <section class="scr intro" id="sIntro">
+    <img src="wortkette/icon.webp" alt="">
+    <h1>Wortkette <span>Mini</span></h1>
+    <p class="lead" id="tLead"></p>
+    <div class="ex"><span>Baum<b>haus</b></span><i>→</i><span><b>Haus</b>schuh</span><i>→</i><span><b>Schuh</b>werk</span><i>→ …</i></div>
+    <div class="left" id="tLeft"></div>
+    <div><button class="big" id="go" disabled></button></div>
+    <div><button class="lnk" id="src1"></button></div>
+  </section>
+
+  <!-- Spiel -->
+  <section class="scr" id="sGame" hidden>
+    <div class="stats">
+      <div class="st c1"><span id="lK"></span><b id="vK">0</b></div>
+      <div class="st c2"><span id="lP"></span><b id="vP">0</b></div>
+      <div class="st c3"><span id="lR"></span><b id="vR">0</b></div>
+      <div class="st c1" id="stT"><span id="lT"></span><b id="vT">55s</b></div>
+    </div>
+    <div class="chain" id="chain"></div>
+    <div class="next" id="next"></div>
+    <form class="row" id="f" autocomplete="off">
+      <input id="in" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Wort">
+      <button id="add" type="submit"></button>
+    </form>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    <div class="row2"><button id="hint" type="button"></button><button id="quit" type="button"></button></div>
+  </section>
+
+  <!-- Ende -->
+  <section class="scr end" id="sEnd" hidden>
+    <h2 id="eT"></h2>
+    <div class="sum" id="eS"></div>
+    <div class="rec" id="eR" hidden></div>
+    <div class="box" id="eB"></div>
+    <div><button class="big" id="again"></button></div>
+    <div class="done" id="eDone" hidden></div>
+    <div class="cta">
+      <h3 id="cH"></h3>
+      <p id="cP"></p>
+      <form id="cf"><input type="email" id="cE" required autocomplete="email" aria-label="E-Mail"><button type="submit" id="cB"></button></form>
+      <div class="th" id="cT" hidden></div>
+      <small id="cS"></small>
+    </div>
+    <div><button class="lnk" id="src2"></button></div>
+  </section>
+</main>
+
+<div class="ov" id="ov" hidden><div><h3 id="oH"></h3><p id="oP"></p><button id="oX"></button></div></div>
+
+<script>
+// ===== Spielregeln: 1:1 aus der App Wortkette (Code-Stand 19.11.2026, wortkette_regeln.js) =====
+const WK={START_SEKUNDEN:55,BONUS_SEKUNDEN:2,HINWEISE_PRO_RUNDE:1};
+let _parts=[],_start=[],_words=new Set(),_wordList=[];
+function wkInit(json,wordsText){_parts=[...new Set(json.parts)].sort((a,b)=>b.length-a.length);_start=json.start;_wordList=wordsText.split('\n').map(wkNormalize).filter(Boolean);_words=new Set(_wordList)}
+function wkNormalize(w){return w.trim().toLowerCase().replace(/ß/g,'ss')}
+function wkCap(s){return s?s[0].toUpperCase()+s.slice(1):s}
+function wkFindTail(word,headLen){for(const b of _parts){if(word.length<=headLen)continue;if(!word.endsWith(b))continue;const i=word.length-b.length;if(i>=headLen&&i>0)return b}return null}
+function wkMatchedHeadLength(word,head){if(word.startsWith(head))return head.length;if(head.endsWith('e')&&word.startsWith(head.slice(0,-1)))return head.length-1;if(word.startsWith(head+'e'))return head.length+1;return null}
+function wkNewRound(){const start=_start[Math.floor(Math.random()*_start.length)];const head=wkFindTail(start,0)||start;return{chain:[{word:start,headLen:0}],head,score:0,timeLeft:WK.START_SEKUNDEN,hintsLeft:WK.HINWEISE_PRO_RUNDE}}
+function wkSubmit(state,input){const w=wkNormalize(input);if(!w)return{ok:false,error:''};const headLen=wkMatchedHeadLength(w,state.head);
+  if(headLen===null)return{ok:false,error:'head'};if(w.length===headLen)return{ok:false,error:'more'};
+  const prev=state.chain[state.chain.length-1];if(prev.headLen>0&&w===prev.word.slice(prev.headLen)+prev.word.slice(0,prev.headLen))return{ok:false,error:'swap'};
+  if(state.chain.some(c=>c.word===w))return{ok:false,error:'used'};const tail=wkFindTail(w,headLen);if(tail===null)return{ok:false,error:'part'};
+  if(!_words.has(w))return{ok:false,error:'word'};
+  state.chain.push({word:w,headLen});state.head=tail;state.score+=w.length;state.timeLeft+=WK.BONUS_SEKUNDEN;return{ok:true,word:w,points:w.length}}
+function wkHint(state){if(state.hintsLeft<=0)return null;const used=new Set(state.chain.map(c=>c.word));const cands=[];
+  for(const w of _wordList){if(used.has(w))continue;const hl=wkMatchedHeadLength(w,state.head);if(hl===null||w.length<=hl)continue;if(wkFindTail(w,hl)===null)continue;cands.push(w);if(cands.length>=200)break}
+  if(!cands.length)return null;state.hintsLeft--;return cands[Math.floor(Math.random()*cands.length)]}
+
+// ===== Demo =====
+const $=id=>document.getElementById(id);
+const P=(()=>{try{return window.parent!==window?window.parent:null}catch(e){return null}})();
+const track=(t,i,v)=>{try{P&&P.ghT&&P.ghT(t,i,v)}catch(e){}};
+let L="de";try{L=(P&&P.document.documentElement.lang==="en")?"en":(window.parent===window&&/^en/i.test(navigator.language)?"en":"de")}catch(e){}
+document.documentElement.lang=L;
+const TX={
+ de:{lead:"Bilde eine möglichst lange Kette, bevor die Zeit abläuft. Jedes neue Wort beginnt mit dem Ende des letzten. Du startest mit 55 Sekunden, jedes richtige Wort gibt +2 Sekunden, und lange Wörter bringen mehr Punkte.",
+  load:"Wörterbuch wird geladen …",start:"Kette starten",loadErr:"Das Wörterbuch konnte nicht geladen werden. Bitte später nochmals versuchen.",
+  left:n=>n===1?"Heute noch 1 Gratis-Runde":`Heute noch ${n} Gratis-Runden`,none:"Deine 3 Gratis-Runden für heute sind gespielt. Morgen geht's weiter!",
+  K:"KETTE",Pt:"PUNKTE",R:"REKORD",T:"ZEIT",add:"Einreihen",hint:"💡 Hinweis",hintUsed:"Hinweis schon genutzt",quit:"Aufgeben",
+  err:{head:h=>`Muss mit „${h}“ beginnen`,more:"Da muss noch mehr kommen",swap:"Einfaches Zurücktauschen der letzten Wortteile ist nicht erlaubt",used:"Wort wurde in dieser Kette schon verwendet",part:"Kein bekannter Wortbaustein am Ende erkannt",word:"Kenne ich nicht als echtes deutsches Wort"},
+  noHint:"Kein Hinweis gefunden",hintSet:"Hinweis eingesetzt, jetzt einreihen!",
+  broke:"Kette gerissen",gave:"Aufgegeben",sum:(n,p)=>`${n} ${n===1?"Wort":"Wörter"} · ${p} Punkte`,rec:"🎉 NEUER REKORD!",
+  stuck:h=>`Hier ging es nicht weiter: gesucht war ein Wort mit „${h}“ am Anfang.`,longest:(w,x)=>`Längstes Wort: <b>${w}</b> (${x} Buchstaben)`,
+  again:"Neue Kette",short:n=>`noch ${n} heute`,cH:"Bald im Play Store – Testspieler werden",cP:"Die ganze App hat noch mehr: Live-Duell gegen andere, das Partnerspiel «Stiller Konsens», Erfolge und eine Bestenliste. Trag dich ein, dann melde ich mich, sobald du testen kannst.",
+  cB:"Eintragen",cT:"Danke! Ich melde mich, sobald der Test startet. 🙌",cErr:"Das hat leider nicht geklappt. Versuch es später nochmals.",cS:"Höchstens eine E-Mail zum Teststart, kein Spam. ",priv:"Datenschutz",
+  src:"Quellen & Lizenz",oH:"Quellen & Lizenz",oP:"Wörterbuch: zusammengestellt aus freien Wortlisten (Wiktionary via german-nouns, CC BY-SA; german-wordlist; all-the-german-words; Debian ngerman/ogerman, GPL), bearbeitet von Greenhouse Games. Die bearbeitete Wortliste steht unter CC BY-SA 4.0. Startwörter und Wortbausteine: Greenhouse Games.",close:"Schliessen"},
+ en:{lead:"Build the longest chain you can before time runs out. Each new German word starts with the end of the last one. You start with 55 seconds, every correct word adds 2 seconds, and longer words score more points.",
+  load:"Loading dictionary …",start:"Start chain",loadErr:"The dictionary could not be loaded. Please try again later.",
+  left:n=>n===1?"1 free round left today":`${n} free rounds left today`,none:"You've played your 3 free rounds for today. See you tomorrow!",
+  K:"CHAIN",Pt:"POINTS",R:"RECORD",T:"TIME",add:"Add",hint:"💡 Hint",hintUsed:"Hint already used",quit:"Give up",
+  err:{head:h=>`Must start with “${h}”`,more:"There has to be more",swap:"Simply swapping the last word parts is not allowed",used:"Word already used in this chain",part:"No known word part found at the end",word:"Not a German word I know"},
+  noHint:"No hint found",hintSet:"Hint filled in, now add it!",
+  broke:"Chain broken",gave:"Gave up",sum:(n,p)=>`${n} ${n===1?"word":"words"} · ${p} points`,rec:"🎉 NEW RECORD!",
+  stuck:h=>`You got stuck here: the next word had to start with “${h}”.`,longest:(w,x)=>`Longest word: <b>${w}</b> (${x} letters)`,
+  again:"New chain",short:n=>`${n} left today`,cH:"Coming soon to Google Play – become a tester",cP:"The full app has more: live duels, the partner game “Stiller Konsens”, achievements and a leaderboard. Sign up and I'll let you know as soon as you can test.",
+  cB:"Sign up",cT:"Thanks! I'll get in touch when testing starts. 🙌",cErr:"That didn't work, sorry. Please try again later.",cS:"At most one email when testing starts, no spam. ",priv:"Privacy",
+  src:"Sources & licence",oH:"Sources & licence",oP:"Dictionary: compiled from free word lists (Wiktionary via german-nouns, CC BY-SA; german-wordlist; all-the-german-words; Debian ngerman/ogerman, GPL), edited by Greenhouse Games. The edited word list is licensed under CC BY-SA 4.0. Start words and word parts: Greenhouse Games.",close:"Close"}
+}[L];
+const MAXR=3;
+const todayK=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Zurich"});
+const getDay=()=>{try{const v=JSON.parse(localStorage.getItem("gh-wk-day")||"null");if(v&&v.d===todayK())return v}catch(e){}return{d:todayK(),n:0}};
+const roundsLeft=()=>Math.max(0,MAXR-getDay().n);
+const useRound=()=>{const v=getDay();v.n++;try{localStorage.setItem("gh-wk-day",JSON.stringify(v))}catch(e){}return v.n};
+const getRec=()=>{try{return+localStorage.getItem("gh-wk-rec")||0}catch(e){return 0}};
+const setRec=v=>{try{localStorage.setItem("gh-wk-rec",String(v))}catch(e){}};
+
+// Texte setzen
+$("tLead").textContent=TX.lead;$("lK").textContent=TX.K;$("lP").textContent=TX.Pt;$("lR").textContent=TX.R;$("lT").textContent=TX.T;
+$("add").textContent=TX.add;$("quit").textContent=TX.quit;$("again").textContent=TX.again;$("cH").textContent=TX.cH;$("cP").textContent=TX.cP;
+$("cB").textContent=TX.cB;$("cE").placeholder=L==="en"?"Your email":"Deine E-Mail";
+$("cS").innerHTML=TX.cS+`<a href="../datenschutz.html" target="_blank" rel="noopener">${TX.priv}</a>`;
+$("src1").textContent=$("src2").textContent=TX.src;$("oH").textContent=TX.oH;$("oP").textContent=TX.oP;$("oX").textContent=TX.close;
+const showLeft=()=>{const n=roundsLeft();$("tLeft").textContent=n?TX.left(n):TX.none;$("go").disabled=!ready||!n};
+let ready=false;$("go").textContent=TX.load;showLeft();
+
+// Wörterbuch laden (gezippt, sonst als Text)
+(async()=>{try{
+  const j=await fetch("wortkette/wortkette_demo.json").then(r=>{if(!r.ok)throw 0;return r.json()});
+  let txt=null;
+  if("DecompressionStream" in window){try{const r=await fetch("wortkette/woerter.txt.gz");if(r.ok){const ds=r.body.pipeThrough(new DecompressionStream("gzip"));txt=await new Response(ds).text()}}catch(e){txt=null}}
+  if(!txt){txt=await fetch("wortkette/woerter.txt").then(r=>{if(!r.ok)throw 0;return r.text()})}
+  wkInit(j,txt);ready=true;$("go").textContent=TX.start;showLeft();
+}catch(e){$("go").textContent=TX.loadErr;$("go").disabled=true}})();
+
+// Spiel
+let S=null,iv=null,ending=false;
+const ACC=["var(--pink)","var(--cyan)","var(--amber)"];
+const show=id=>["sIntro","sGame","sEnd"].forEach(x=>$(x).hidden=x!==id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function draw(){
+  $("vK").textContent=S.chain.length-1;$("vP").textContent=S.score;$("vR").textContent=Math.max(getRec(),0);
+  $("vT").textContent=Math.max(0,Math.ceil(S.timeLeft))+"s";$("stT").classList.toggle("low",S.timeLeft<=10);
+  const ch=$("chain");ch.innerHTML=S.chain.map((c,i)=>{const a=ACC[i%3],nx=ACC[(i+1)%3];
+    const head=c.headLen>0?`<b style="color:${a}">${esc(wkCap(c.word.slice(0,c.headLen)))}</b>${esc(c.word.slice(c.headLen))}`:esc(wkCap(c.word));
+    return `<div class="tile" style="border-left-color:${a}">${head}</div><div class="conn" style="background:linear-gradient(${a},${nx})"></div>`}).join("");
+  const na=ACC[S.chain.length%3];$("next").style.borderColor=na;$("next").innerHTML=`<b style="color:${na}">${esc(wkCap(S.head))}</b> <i>+ …</i>`;
+  ch.scrollTop=ch.scrollHeight;
+  $("hint").disabled=S.hintsLeft<=0;$("hint").textContent=S.hintsLeft>0?TX.hint:TX.hintUsed;
+}
+function start(){
+  if(!ready||!roundsLeft())return;
+  const n=useRound();track("wk_runde",null,n);
+  S=wkNewRound();ending=false;show("sGame");$("msg").textContent="";$("in").value="";draw();
+  if(matchMedia("(pointer:fine)").matches)$("in").focus();
+  clearInterval(iv);let last=Date.now();
+  iv=setInterval(()=>{const now=Date.now();S.timeLeft-=(now-last)/1000;last=now;if(S.timeLeft<=0){S.timeLeft=0;draw();finish("time")}else{$("vT").textContent=Math.ceil(S.timeLeft)+"s";$("stT").classList.toggle("low",S.timeLeft<=10)}},250);
+}
+function finish(why){
+  if(ending)return;ending=true;clearInterval(iv);
+  const n=S.chain.length-1,old=getRec(),isRec=old>0&&S.score>old;if(S.score>old)setRec(S.score);
+  track("wk_punkte",why==="time"?"gerissen":"aufgegeben",S.score);
+  $("eT").textContent=why==="time"?TX.broke:TX.gave;$("eS").textContent=TX.sum(n,S.score);
+  $("eR").hidden=!isRec;$("eR").textContent=TX.rec;
+  const own=S.chain.slice(1).map(c=>c.word);const lw=own.sort((a,b)=>b.length-a.length)[0];
+  $("eB").innerHTML=`<div>${TX.stuck(esc(wkCap(S.head)))}</div>${lw?`<div style="margin-top:6px">${TX.longest(esc(wkCap(lw)),lw.length)}</div>`:""}`;
+  const left=roundsLeft();$("again").hidden=!left;$("again").textContent=left?`${TX.again} · ${TX.short(left)}`:TX.again;
+  $("eDone").hidden=!!left;$("eDone").textContent=TX.none;
+  show("sEnd");
+}
+$("go").onclick=start;$("again").onclick=start;$("quit").onclick=()=>S&&finish("quit");
+$("f").onsubmit=e=>{e.preventDefault();if(!S||ending)return;const v=$("in").value;const r=wkSubmit(S,v);const m=$("msg");
+  if(r.ok){$("in").value="";m.className="msg ok";m.textContent=`+${r.points}`;draw()}
+  else if(r.error){m.className="msg";m.textContent=r.error==="head"?TX.err.head(wkCap(S.head)):TX.err[r.error]}
+  if(matchMedia("(pointer:fine)").matches)$("in").focus()};
+$("in").addEventListener("input",()=>{const m=$("msg");if(m.className==="msg")m.textContent=""});
+$("hint").onclick=()=>{if(!S)return;const w=wkHint(S);const m=$("msg");if(w){$("in").value=wkCap(w);m.className="msg ok";m.textContent=TX.hintSet;track("wk_hinweis",null)}else{m.className="msg";m.textContent=TX.noHint}draw();$("in").focus()};
+// Testspieler
+$("cf").onsubmit=async e=>{e.preventDefault();const em=$("cE").value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return;$("cB").disabled=true;
+  let r="err";try{r=P&&P._signup?await P._signup(em,"wortkette"):"err"}catch(x){r="err"}
+  if(r===false)r="ok"; // Vorschau ohne Datenbank
+  $("cT").hidden=false;$("cT").textContent=r==="ok"?TX.cT:TX.cErr;$("cT").style.color=r==="ok"?"var(--ok)":"var(--err)";if(r==="ok")$("cf").hidden=true;else $("cB").disabled=false};
+// Quellen
+$("src1").onclick=$("src2").onclick=()=>{$("ov").hidden=false;$("oX").focus()};$("oX").onclick=()=>$("ov").hidden=true;
+</script>
+</body>
+</html>
